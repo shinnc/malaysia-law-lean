@@ -34,6 +34,7 @@
   --blue-ink: #28518c;
   --hand: Caveat, "Segoe Print", cursive;
   --body: Newsreader, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --nav-height: 45px;
 }
 
@@ -90,10 +91,18 @@ a:hover { text-decoration-thickness: .13em; }
 }
 .mast a:hover, .mast [aria-current] { text-decoration: underline; }
 .mast .brand {
+  display: block;
+  align-content: center;
   margin-inline-end: auto;
   padding-inline: 0;
   font: 700 clamp(1.05rem, 4.2vw, 1.65rem)/1 var(--hand);
   white-space: normal;
+}
+.brand-code {
+  font-family: var(--mono);
+  font-size: .88em;
+  font-size-adjust: .47;
+  font-weight: 700;
 }
 .mast .chapter-nav { display: none; }
 .chapter-nav a { color: var(--blue-ink); }
@@ -167,6 +176,12 @@ button.notebook-button { cursor: pointer; }
 .data-page :is(p, blockquote) { max-width: 68ch; }
 .data-page h2 { font-size: clamp(2rem, 5vw, 3rem); }
 .data-page h3 { font-size: clamp(1.65rem, 4vw, 2.15rem); }
+.findings h2, .finding-title, .source h3, tbody th[scope="row"] > a {
+  font-family: var(--body);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.finding-title { font-size: clamp(2.15rem, 5vw, 4rem); }
 .lede { font-size: clamp(1.2rem, 3vw, 1.43rem); }
 .meta { color: var(--muted); font-size: 1rem; }
 .data-section { margin-block-start: 1.6rem; }
@@ -208,7 +223,7 @@ select {
   background: #fffdf5;
 }
 .findings li { border-inline-start: 3px solid var(--verdict-ink); }
-.findings h2 { margin: 0 0 .25rem; font-size: clamp(1.7rem, 5vw, 2.2rem); }
+.findings h2 { margin: 0 0 .25rem; font-size: clamp(1.45rem, 4.6vw, 1.9rem); }
 .findings h2 a { text-decoration-color: var(--verdict-ink); }
 .findings p { margin: 0 0 .45rem; }
 .findings .badge { margin-block-start: .2rem; }
@@ -221,6 +236,7 @@ select {
 .evidence > div { flex: 1 1 13rem; min-width: 0; }
 .detail-sheet blockquote { border-color: var(--verdict-ink); margin-block: .55rem 0; }
 .source { border-block-end: 1px solid var(--rule); padding-block: .65rem; }
+.source h3 { font-size: clamp(1.45rem, 3.6vw, 1.85rem); }
 .source h3, .source p { margin-block-end: .25rem; }
 
 .table-scroll {

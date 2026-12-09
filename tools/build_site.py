@@ -57,14 +57,15 @@ def link(url, text):
     return f'<a href="{h(url)}">{h(text)}</a>'
 
 
-def page(title, body, current, prefix="", *, heading=None):
+def page(title, body, current, prefix="", *, heading=None, heading_class=None):
     nav = []
     for filename, label in NAV.items():
         active = ' aria-current="page"' if current == filename else ""
         nav.append(f'      <a href="{prefix}{filename}"{active}>{label}</a>')
     head = f'\n  <script src="{prefix}reveal.js" defer></script>'
     main_class = "wrap data-page"
-    heading_html = f'\n    <h1 data-observe>{heading or f"<mark>{h(title)}</mark>"}</h1>'
+    heading_attr = f' class="{heading_class}"' if heading_class else ""
+    heading_html = f'\n    <h1{heading_attr} data-observe>{heading or f"<mark>{h(title)}</mark>"}</h1>'
     anchors = ""
     if current == "index.html":
         head = f'''
@@ -94,7 +95,7 @@ def page(title, body, current, prefix="", *, heading=None):
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap">
-      <a class="brand" href="{prefix}index.html">Malaysia Law in Lean</a>
+      <a class="brand" href="{prefix}index.html">Malaysia Law in <span class="brand-code">Lean</span></a>
       <nav aria-label="Main navigation">
 {chr(10).join(nav)}
       </nav>{anchors}
@@ -274,7 +275,7 @@ def main():
     for row in findings:
         name = f'finding/{row["id"]}.html'
         body = finding_detail(row, documents[row["document"]])
-        pages[name] = page(row["location_id"], body, None, "../")
+        pages[name] = page(row["location_id"], body, None, "../", heading_class="finding-title")
     for name, contents in pages.items():
         destination = SITE / name
         destination.parent.mkdir(parents=True, exist_ok=True)
