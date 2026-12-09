@@ -27,11 +27,11 @@ CAPTIONS = (
 
 
 @contextmanager
-def serve(port):
+def serve(port, directory=ROOT / "site"):
     url = f"http://127.0.0.1:{port}/"
     with subprocess.Popen(
         [executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
-        cwd=ROOT / "site", stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        cwd=directory, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
     ) as server:
         try:
             deadline = monotonic() + 8

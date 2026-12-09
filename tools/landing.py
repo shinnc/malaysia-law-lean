@@ -32,12 +32,15 @@ DRAWINGS = """
     </g>
     <g id="proof-robot" class="drawing-lines">
       <path d="m45 26 2-17m-24 91-14 17 4 15m52-31 15 18-2 13m-52-4-3 14-14 2m47-16 4 14 15 1" fill="none" stroke-width="4"/>
-      <circle cx="47" cy="7" r="6" fill="#e8b931"/>
+      <circle cx="47" cy="7" r="6" fill="var(--brick-yellow)"/>
       <path d="m15 31 54-2q12 0 12 12l-1 34q0 8-8 9l-54 1q-9 0-9-8l-1-34q0-10 7-12Z" fill="#dce8fa"/>
       <path d="M26 88h37l5 36-48 1Z" fill="#8fafea"/>
       <path d="M26 62q17 13 35 0" fill="none"/>
       <circle cx="27" cy="51" r="3" fill="#1d2433"/><circle cx="61" cy="50" r="3" fill="#1d2433"/>
-      <path d="m37 105 5 5 10-12" fill="none" stroke="#18734c" stroke-width="3"/>
+    </g>
+    <g id="verified-robot">
+      <use href="#proof-robot"/>
+      <path d="m37 105 5 5 10-12" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <path id="link-top" d="M252 149C315 41 336 52 393 115" pathLength="1"/>
     <path id="link-bottom" d="M169 227C244 286 344 291 432 230" pathLength="1"/>
@@ -115,13 +118,13 @@ def hero():
           <g transform="translate(65 171) rotate(-11) scale(.87)"><use href="#brick" class="yellow"/><text x="68" y="60">s. 67</text></g>
           <g transform="translate(192 182) rotate(11) scale(.77)"><use href="#brick" class="teal"/><text x="68" y="60">(1)</text></g>
           <path d="M115 279c34 15 76 21 124 5" stroke="#7d827d" stroke-dasharray="4 8" fill="none"/>
-          <g transform="translate(167 60) rotate(9) scale(.84)"><use href="#proof-robot"/></g>
+          <g transform="translate(167 60) rotate(9) scale(.84)"><use href="#verified-robot"/></g>
           <path d="M51 57q6-21 29-28m-26 35q20-9 29-3m251 202 27 9m-30 2 16 19" fill="none"/>
         </svg>
         <svg class="doodle doodle-brick drawing-lines" viewBox="0 0 175 88" data-speed=".18" focusable="false"><g transform="translate(7 0)"><use href="#brick" class="sky"/></g></svg>
         <svg class="doodle doodle-loop" viewBox="0 0 91 54" data-speed=".27" focusable="false"><path d="M2 44c62 24 45-46 27-38-26 12 11 63 59 29" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         <svg class="doodle doodle-check" viewBox="0 0 62 58" data-speed=".35" focusable="false"><path d="M12 31q4 3 13 14 8-18 27-32M3 47q-1-20 14-34m18-8 6-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="doodle doodle-robot drawing-lines" viewBox="0 0 98 150" data-speed=".23" focusable="false"><g transform="translate(5 0)"><use href="#proof-robot"/></g></svg>
+        <svg class="doodle doodle-robot drawing-lines" viewBox="0 0 98 150" data-speed=".23" focusable="false"><g transform="translate(5 0)"><use href="#verified-robot"/></g></svg>
       </div>
     </section>"""
 
@@ -137,7 +140,9 @@ def scene_svg(step=None):
     links = "green-string" if pose >= 3 else "ink-string"
     title = "Bricks and a proof-checking robot" if animated else CAPTIONS[step][0]
     rough = ' filter="url(#pencil-edge)"' if animated else ""
-    robot = '<use href="#proof-robot"/>' if animated else '<use href="#proof-robot" transform="translate(330 155) scale(.77)"/>'
+    robot_id = "verified-robot" if pose == 3 else "proof-robot"
+    robot_position = '' if animated else ' transform="translate(330 155) scale(.77)"'
+    robot = f'<use href="#{robot_id}"{robot_position}/>'
     return f"""<svg class="comic-drawing" viewBox="0 0 600 310" role="img" aria-label="{h(title)}" focusable="false">
       <title>{h(title)}</title>
       <path class="comic-baseline" d="M25 282q197 7 552-5" fill="none" stroke-dasharray="3 8"/>
@@ -214,8 +219,14 @@ def pipeline():
 def example(row, doc, title, location):
     if len(row["quote"]) > 80:
         raise ValueError("Landing example exceeds the printed citation limit")
+    if row["verdict"] == "genuine":
+        icon = '<span class="verdict-icon" aria-hidden="true">×</span>'
+    else:
+        icon = """<svg class="verdict-scroll" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+          <path d="M10 7q0-3 4-3l14 1q4 0 4 5l-6 1m2-6q-4 1-3 6l-1 14q0 5-5 6L7 30q-4 0-4-5l14 1q0 4 3 5M10 7l-1 17m5-13 7 .4m-7 4 7 .4m-7 4 6 .3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>"""
     return f"""      <article class="verdict-card verdict-{row['verdict']}">
-        <span class="verdict-icon" aria-hidden="true">{'×' if row['verdict'] == 'genuine' else '↶'}</span>
+        {icon}
         <h3>{h(title)}</h3>
         <p class="case-locator">{h(doc['title'])} · {h(location)} · PDF page {row['page']}</p>
         <blockquote><q>{h(row['quote'])}</q></blockquote>
@@ -296,7 +307,7 @@ def deeper(repo_url):
         </div>
         <div class="command-panel">
           <pre><code id="reproduce-commands">{h(COMMANDS)}</code></pre>
-          <button type="button" class="copy-commands" hidden>Copy commands</button>
+          <button type="button" class="notebook-button copy-commands" hidden>Copy commands</button>
           <span class="copy-status" role="status"></span>
         </div>
       </div>
@@ -315,6 +326,7 @@ def landing(findings, documents, stats, repo_url):
       <div>
         <h2 id="problem-title">What if a reference <mark>leads nowhere?</mark></h2>
         <p>Laws often point to other parts of the same Act, with a reference like <q>see section 60</q> or <q>subsection (1)</q>. If the target is missing, the reader can’t follow the reference to see how it applies.</p>
+        <a class="text-link" href="#eli5">See the illustrated example ↓</a>
       </div>
       <svg viewBox="0 0 265 105" class="drawing-lines problem-drawing" aria-hidden="true" focusable="false">
         <path d="M16 13 100 18l-4 70-82-4Z" fill="#faedb4"/>

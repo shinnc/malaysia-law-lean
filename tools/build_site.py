@@ -13,7 +13,7 @@ from landing import DESCRIPTION, landing
 SITE = ROOT / "site"
 ASSETS = Path(__file__).resolve().parent / "site"
 REPO_URL = None
-LANDING_FONTS = (
+SITE_FONTS = (
     "OFL.txt", "caveat-latin-700-normal.woff2",
     "newsreader-latin-400-normal.woff2", "newsreader-latin-600-normal.woff2",
 )
@@ -57,17 +57,16 @@ def link(url, text):
     return f'<a href="{h(url)}">{h(text)}</a>'
 
 
-def page(title, body, current, prefix="", *, is_landing=False):
+def page(title, body, current, prefix="", *, heading=None):
     nav = []
     for filename, label in NAV.items():
         active = ' aria-current="page"' if current == filename else ""
         nav.append(f'      <a href="{prefix}{filename}"{active}>{label}</a>')
-    head = ""
-    body_class = ""
-    main = '  <main class="wrap">'
-    heading = f'\n    <h1 id="content" tabindex="-1">{h(title)}</h1>'
+    head = f'\n  <script src="{prefix}reveal.js" defer></script>'
+    main_class = "wrap data-page"
+    heading_html = f'\n    <h1 data-observe>{heading or f"<mark>{h(title)}</mark>"}</h1>'
     anchors = ""
-    if is_landing:
+    if current == "index.html":
         head = f'''
   <meta name="description" content="{h(DESCRIPTION)}">
   <meta property="og:type" content="website">
@@ -75,9 +74,8 @@ def page(title, body, current, prefix="", *, is_landing=False):
   <meta property="og:description" content="{h(DESCRIPTION)}">
   <link rel="stylesheet" href="landing.css">
   <script src="landing.js" defer></script>'''
-        body_class = ' class="landing"'
-        main = '  <main class="landing-wrap" id="content" tabindex="-1">'
-        heading = ""
+        main_class = "wrap"
+        heading_html = ""
         anchors = '''
       <nav class="chapter-nav" aria-label="On this page">
         <a href="#eli5">ELI5</a>
@@ -92,7 +90,7 @@ def page(title, body, current, prefix="", *, is_landing=False):
   <title>{h(title)} | Malaysia Law in Lean</title>
   <link rel="stylesheet" href="{prefix}site.css">{head}
 </head>
-<body{body_class}>
+<body{(' class="landing"' if current == 'index.html' else '')}>
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap">
@@ -102,7 +100,7 @@ def page(title, body, current, prefix="", *, is_landing=False):
       </nav>{anchors}
     </div>
   </header>
-{main}{heading}
+  <main class="{main_class}" id="content" tabindex="-1">{heading_html}
 {body}
   </main>
   <footer class="wrap">
@@ -114,7 +112,7 @@ def page(title, body, current, prefix="", *, is_landing=False):
 
 
 def badge(verdict):
-    return f'<span class="badge {verdict}">{VERDICTS[verdict]}</span>'
+    return f'<span class="badge verdict-{verdict}">{VERDICTS[verdict]}</span>'
 
 
 def finding_list(findings, documents):
@@ -124,7 +122,7 @@ def finding_list(findings, documents):
     entries = []
     for row in findings:
         key, verdict, doc = row["id"], row["verdict"], row["document"]
-        entries.append(f"""      <li data-finding="{key}" data-verdict="{verdict}" data-document="{doc}">
+        entries.append(f"""      <li class="verdict-{verdict}" data-observe data-finding="{key}" data-verdict="{verdict}" data-document="{doc}">
         <h2>{link(f"finding/{key}.html", row["location_id"])}</h2>
         <p class="meta">{h(documents[doc]["title"])} · PDF page {row["page"]}</p>
         <p class="citation"><q>{h(row["quote"])}</q></p>
@@ -132,20 +130,24 @@ def finding_list(findings, documents):
       </li>""")
     return f"""    <p class="lede">Browse the flagged records by verdict and source document.</p>
     <div class="filters" hidden>
-      <label for="verdict">Verdict</label>
-      <select id="verdict">
-        <option value="">All verdicts</option>
-        <option value="genuine">Genuine faults</option>
-        <option value="historical">Historical references</option>
-      </select>
-      <label for="document">Document</label>
-      <select id="document">
-        <option value="">All documents</option>
+      <div>
+        <label for="verdict">Verdict</label>
+        <select id="verdict">
+          <option value="">All verdicts</option>
+          <option value="genuine">Genuine faults</option>
+          <option value="historical">Historical references</option>
+        </select>
+      </div>
+      <div>
+        <label for="document">Document</label>
+        <select id="document">
+          <option value="">All documents</option>
 {options}
-      </select>
+        </select>
+      </div>
     </div>
     <p id="match-count" role="status">{len(findings)} findings</p>
-    <ol id="findings" class="findings">
+    <ol id="findings" class="findings" role="list">
 {chr(10).join(entries)}
     </ol>
     <script src="filter.js" defer></script>"""
@@ -155,7 +157,16 @@ def finding_detail(row, doc):
     page_number = str(row["page"])
     if row["page"] != row["end_page"]:
         page_number += f'–{row["end_page"]}'
-    source = link(*pdf_link(row["document"], doc, row["page"]))
+    source_url, source_label = pdf_link(row["document"], doc, row["page"])
+    note, _, lean = row["note"].partition(" Lean: ")
+    evidence = ""
+    if lean:
+        target, _, note = note.removeprefix("Target ").partition(". ")
+        evidence = f"""
+      <dl class="details evidence">
+        <div><dt>Target</dt><dd><code>{h(target)}</code></dd></div>
+        <div><dt>Lean proof</dt><dd><code>{h(lean.removesuffix("."))}</code></dd></div>
+      </dl>"""
     return f"""    <p>{badge(row["verdict"])}</p>
     <p class="lede">{h(doc["title"])}</p>
     <dl class="details">
@@ -163,40 +174,52 @@ def finding_detail(row, doc):
       <div><dt>PDF page</dt><dd>{page_number}</dd></div>
       <div><dt>Source</dt><dd>{h(doc["source"])}</dd></div>
     </dl>
-    <h2>Printed reference</h2>
-    <blockquote><p>{h(row["quote"])}</p></blockquote>
-    <h2>Reason for verdict</h2>
-    <p>{h(row["reason"])}</p>
-    <p class="meta">{h(row["note"])}</p>
-    <p>{source}</p>
-    <p><a href="../findings.html">Back to all findings</a></p>"""
+    <article class="sheet detail-sheet verdict-{row["verdict"]}" data-observe>
+      <h2>Printed <mark>reference</mark></h2>
+      <blockquote><p>{h(row["quote"])}</p></blockquote>
+      <div class="data-section">
+        <h2>Reason for <mark>verdict</mark></h2>
+        <p>{h(row["reason"])}</p>
+        <p class="meta">{h(note)}</p>
+      </div>{evidence}
+      <a class="notebook-button" href="{h(source_url)}">{h(source_label)}</a>
+    </article>
+    <p class="data-back"><a class="text-link" href="../findings.html">← Back to all findings</a></p>"""
 
 
 def stats(findings, documents):
     by_doc = Counter((row["document"], row["verdict"]) for row in findings)
     table = []
     for key, doc in documents.items():
-        table.append(f"""        <tr>
-          <th scope="row">{link(f"about.html#{key}", doc["title"])}</th>
-          <td>{by_doc[key, "genuine"]}</td><td>{by_doc[key, "historical"]}</td>
-        </tr>""")
+        table.append(f"""          <tr>
+            <th scope="row">
+              {link(f"about.html#{key}", doc["title"])}
+              <span class="meta reprint-date">{h(doc["reprint_as_at"])}</span>
+            </th>
+            <td>{by_doc[key, "genuine"]}</td><td>{by_doc[key, "historical"]}</td>
+          </tr>""")
     counts = Counter(row["verdict"] for row in findings)
     evidence = load(ROOT / "results/verification.json")
-    return f"""    <table>
-      <caption>Findings by reprint and reviewed verdict</caption>
-      <thead><tr>
-        <th scope="col">Reprint</th><th scope="col">Genuine</th><th scope="col">Historical</th>
-      </tr></thead>
-      <tbody>
+    return f"""    <div class="table-scroll" tabindex="0" role="region" aria-label="Findings by reprint and reviewed verdict">
+      <table>
+        <caption>Findings by reprint and reviewed verdict</caption>
+        <thead><tr>
+          <th scope="col">Reprint</th><th scope="col">Genuine</th><th scope="col">Historical</th>
+        </tr></thead>
+        <tbody>
 {chr(10).join(table)}
-      </tbody>
-      <tfoot><tr>
-        <th scope="row">Total</th><td>{counts["genuine"]}</td><td>{counts["historical"]}</td>
-      </tr></tfoot>
-    </table>
-    <p>{evidence["table_checked"]} of {len(findings)} findings have a Lean lookup certificate.
-    The remaining finding is an editorial note about repeal.</p>
-    <p>Two rows record the two targets of one printed reference in the Employment Act.</p>"""
+        </tbody>
+        <tfoot><tr>
+          <th scope="row">Total</th><td>{counts["genuine"]}</td><td>{counts["historical"]}</td>
+        </tr></tfoot>
+      </table>
+    </div>
+    <section class="data-section" data-observe>
+      <h2>Reading the <mark>totals</mark></h2>
+      <p>{evidence["table_checked"]} of {len(findings)} findings have a Lean lookup certificate.
+      The remaining finding is an editorial note about repeal.</p>
+      <p>Two rows record the two targets of one printed reference in the Employment Act.</p>
+    </section>"""
 
 
 def about(documents):
@@ -204,27 +227,33 @@ def about(documents):
     for key, doc in documents.items():
         label = "Amendments through" if doc["date_basis"] == "cover amendments through" else "As at"
         act = f" (Act {key[3:]})" if key.startswith("act") else ""
-        sources.append(f"""    <section class="source" id="{key}">
-      <h3>{h(doc["title"] + act)}</h3>
-      <p>{label} {h(doc["reprint_as_at"])} · {link(*pdf_link(key, doc))}</p>
-    </section>""")
-    return f"""    <h2>How to read a verdict</h2>
-    <p>A genuine fault is a citation that appears broken or outdated in the reviewed reprint.
-    A historical reference points to earlier law in a context where that reference makes sense.</p>
-    <p>Lean checks target lookups against provision tables produced from the English reprints.
-    Later amendments, legal effect, the authoritative language and completeness of extraction
-    are outside this check.</p>
-    <h2>Sources and reprint dates</h2>
-    <p>Source: Attorney General's Chambers, Malaysia.</p>
+        sources.append(f"""      <section class="source" id="{key}">
+        <h3>{h(doc["title"] + act)}</h3>
+        <p>{label} {h(doc["reprint_as_at"])} · {link(*pdf_link(key, doc))}</p>
+      </section>""")
+    return f"""    <section class="data-section" data-observe>
+      <h2>How to read a <mark>verdict</mark></h2>
+      <p>{badge("genuine")} A citation that appears broken or outdated in the reviewed reprint.</p>
+      <p>{badge("historical")} A reference to earlier law in a context where that reference makes sense.</p>
+      <p>Lean checks target lookups against provision tables produced from the English reprints.
+      Later amendments, legal effect, the authoritative language and completeness of extraction
+      are outside this check.</p>
+    </section>
+    <section class="data-section" data-observe>
+      <h2>Sources and <mark>reprint dates</mark></h2>
+      <p>Attorney General's Chambers, Malaysia</p>
 {chr(10).join(sources)}
-    <h2>Terms of use of source</h2>
-    <p>AGC's terms describe downloads for reference. Section 3 of the Copyright Act 1987
-    excludes official legislative texts from the definition of a literary work. The portal
-    gives no explicit licence to republish its reprints, whose editorial material may have
-    a different status. This publication includes only short citation excerpts.</p>
-    <p><a href="{PORTAL}/tnc.php">AGC terms of use</a></p>
-    <p>The MIT licence covers Shinn Chong's code and findings. AGC asserts copyright in its
-    publications. The licence excludes law text and AGC reprints.</p>"""
+    </section>
+    <section class="data-section" data-observe>
+      <h2>Terms of use and <mark>licence</mark></h2>
+      <p>AGC's terms describe downloads for reference. Section 3 of the Copyright Act 1987
+      excludes official legislative texts from the definition of a literary work. The portal
+      gives no explicit licence to republish its reprints, whose editorial material may have
+      a different status. This publication includes only short citation excerpts.</p>
+      <p><a href="{PORTAL}/tnc.php">AGC terms of use</a></p>
+      <p>The MIT licence covers Shinn Chong's code and findings. AGC asserts copyright in its
+      publications. The licence excludes law text and AGC reprints.</p>
+    </section>"""
 
 
 def main():
@@ -237,11 +266,10 @@ def main():
             "Malaysian law, checked by a proof assistant",
             notebook,
             "index.html",
-            is_landing=True,
         ),
         "findings.html": page("Findings", finding_list(findings, documents), "findings.html"),
         "stats.html": page("Stats", stats(findings, documents), "stats.html"),
-        "about.html": page("About and terms", about(documents), "about.html"),
+        "about.html": page("About and terms", about(documents), "about.html", heading="About and <mark>terms</mark>"),
     }
     for row in findings:
         name = f'finding/{row["id"]}.html'
@@ -255,8 +283,8 @@ def main():
         if re.fullmatch(r"[a-f0-9]{16}", stale.stem) and f"finding/{stale.name}" not in pages:
             stale.unlink()
     (SITE / "fonts").mkdir(exist_ok=True)
-    assets = ("site.css", "filter.js", "landing.css", "landing.js",
-              *(f"fonts/{filename}" for filename in LANDING_FONTS))
+    assets = ("site.css", "filter.js", "reveal.js", "landing.css", "landing.js",
+              *(f"fonts/{filename}" for filename in SITE_FONTS))
     for filename in assets:
         copyfile(ASSETS / filename, SITE / filename)
     print(f"Built {len(pages)} pages for {len(findings)} findings from {len(documents)} reprints.")

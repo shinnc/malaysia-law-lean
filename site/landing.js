@@ -83,6 +83,7 @@
       captions.forEach((caption, index) => caption.classList.toggle("active", pose === index));
       dots.forEach((dot, index) => dot.classList.toggle("active", pose === index));
       stage.dataset.pose = pose + 1;
+      layers.robot.firstElementChild.setAttribute("href", pose === 3 ? "#verified-robot" : "#proof-robot");
       activePose = pose;
     }
 

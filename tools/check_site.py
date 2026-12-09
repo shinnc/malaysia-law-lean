@@ -1,12 +1,17 @@
 """Check generated pages, source links and site-relative resources."""
 
 import argparse
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 
 from build_site import DISCLAIMER, SITE, read_records
+
+
+def css_references(path):
+    return re.findall(r"""url\(\s*['"]?([^'")\s]+)['"]?\s*\)""", path.read_text(encoding="utf-8"))
 
 
 class Page(HTMLParser):
@@ -74,6 +79,17 @@ def main():
             assert target.is_relative_to(SITE) and target.is_file(), (path, reference)
             if url.fragment:
                 assert target in pages and pages[target].ids[unquote(url.fragment)] == 1, (path, reference)
+            relative += 1
+            resources.add(target)
+
+    for path in sorted(resources):
+        if path.suffix != ".css":
+            continue
+        for reference in css_references(path):
+            url = urlsplit(reference)
+            assert not (url.scheme or url.netloc or url.path.startswith("/")), (path, reference)
+            target = (path.parent / unquote(url.path)).resolve()
+            assert target.is_relative_to(SITE) and target.is_file(), (path, reference)
             relative += 1
             resources.add(target)
 
