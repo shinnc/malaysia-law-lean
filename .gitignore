@@ -1,0 +1,17 @@
+/.local/
+/.venv/
+/.lake/
+/.pilot-git/
+/data/raw/
+/data/parsed/
+/data/current-check/
+/logs/
+/review/
+__pycache__/
+*.pdf
+*.PDF
+BRIEF-*.md
+/run-*.sh
+.env
+.env.*
+.DS_Store

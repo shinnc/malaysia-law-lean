@@ -1,0 +1,53 @@
+import MyLaw.Kernel.Basic
+
+namespace MyLaw.Refs.Const
+
+def unresolved_0 : List Ref := [
+  ⟨"const-r11bc3511321be347", "const/art1/4", "46d2c463933ef93102ae594ec505b0d5733a214d8aabe0b8ca432c4eb2aa668d", 19, none, none⟩,
+  ⟨"const-r7836e1367192e413", "const/art1/4", "507f48695042750eb502315d784691d5c6d39285c8f637f7bf3f232d8f3760be", 19, none, none⟩,
+  ⟨"const-r30f4d98b8808f9b2", "const/art1/4", "2ed34bf5124abfff0dde3b2796ca429340a84265281b7eb41079adc86e33a5cd", 19, none, none⟩,
+  ⟨"const-r8d51665e8cff7c88", "const/art1/4", "b8e9b5440ad0b2da2125b3763201903d026816c730fccbb87faf8bf61842277a", 19, none, none⟩,
+  ⟨"const-rb9f00246a7c6c243", "const/art1/4", "4e7d54bd001bef5895d9b37fbe7d8985c15faf4741d960fdfb68f53b5ae85e52", 19, none, none⟩,
+  ⟨"const-r13f673ee724e7de6", "const/art4/4", "e841409909ef78d92b6c717f8a394af3f4bdb888285f09883a84b819e604f5a4", 23, some "const/art4/4/a", some "const/art4"⟩,
+  ⟨"const-r3068533add35e082", "const/art4/4", "e841409909ef78d92b6c717f8a394af3f4bdb888285f09883a84b819e604f5a4", 23, some "const/art4/4/b", some "const/art4"⟩,
+  ⟨"const-r8b7a1a5f0670ec84", "const/art4/4", "e841409909ef78d92b6c717f8a394af3f4bdb888285f09883a84b819e604f5a4", 23, some "const/art4/4/a", some "const/art4"⟩,
+  ⟨"const-r288c1d579c8320e8", "const/art4/4", "e841409909ef78d92b6c717f8a394af3f4bdb888285f09883a84b819e604f5a4", 23, some "const/art4/4/b", some "const/art4"⟩,
+  ⟨"const-r649605cebee9398c", "const/art18/2", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 41, none, none⟩,
+  ⟨"const-r6e3ab31603b6fee3", "const/art28/1/a", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 57, none, none⟩,
+  ⟨"const-r1387ef071ea4f2ff", "const/art28/1/b", "1d48c15f167a9338ccbfe0360cb9d03a075715f6cdb8b8d806024255ff5c2760", 59, none, none⟩,
+  ⟨"const-rcf234a4316798efb", "const/art28/1/c", "1d48c15f167a9338ccbfe0360cb9d03a075715f6cdb8b8d806024255ff5c2760", 59, none, none⟩,
+  ⟨"const-r5ad923141f60ee54", "const/art63/4", "bb6348332a40f8325bd794e06c6f28fb080cbcb99cc715d99f3c96b28c0235b6", 115, none, none⟩,
+  ⟨"const-ra60042d67a9fe252", "const/art72/4", "08191b9f15b1a90117b670ae144d725af1a1d7cfb9ac9f916a7e763f25d01b65", 129, none, none⟩,
+  ⟨"const-r807fd2fda880750f", "const/art95d", "3765721d4f29e2ce843e856b0bf5dfb836ec47aef0d6c7ae869374681603cb88", 169, none, none⟩,
+  ⟨"const-r2acc5f073585aab6", "const/art95d", "2ff2e0b27c1d1b0ee2ce628f6645e959098a8a73c98bf8c698208fd9716d228e", 169, none, none⟩,
+  ⟨"const-r27e6c8a78ea144f2", "const/art101/a", "cd74991a8fc584c8e225387f57fdbc8ed93b3ce60a39a91ee1786b3e8cf5aef3", 177, none, none⟩,
+  ⟨"const-r5d6ea231a70c21d5", "const/art101/a", "cd74991a8fc584c8e225387f57fdbc8ed93b3ce60a39a91ee1786b3e8cf5aef3", 177, none, none⟩,
+  ⟨"const-rd2aa153d7a1e9e19", "const/art101/b", "cd74991a8fc584c8e225387f57fdbc8ed93b3ce60a39a91ee1786b3e8cf5aef3", 177, none, none⟩,
+  ⟨"const-r17d2d1566e0705a6", "const/art113/7", "104aeb426743a5c16639de5519add5614ef741a04787a4e48dbe3a8ee8458516", 201, none, none⟩,
+  ⟨"const-r40c7865d589e61ec", "const/art113/7", "cf7818bfb0c8f51918d3ec60b36c73759b11e37866f147a1b37958c996d30087", 201, none, none⟩,
+  ⟨"const-r4a279a0f8d613922", "const/art113/8", "46d2c463933ef93102ae594ec505b0d5733a214d8aabe0b8ca432c4eb2aa668d", 201, none, none⟩,
+  ⟨"const-r4562e2654b258ad0", "const/art159a", "e8304befdc9649b5b488eb5a38f0118984892a3b6580172b7f162f8710c4b7d1", 291, none, none⟩,
+  ⟨"const-rd9bde4010c1c6300", "const/art160/1", "c9b24d5d0718bfa0be39e3c0b02a83aa702dde81756c4a80cd9542d7765ffb18", 293, none, none⟩,
+  ⟨"const-rf8f83e63f3a233da", "const/art160/2/def-the-federation", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 301, none, none⟩,
+  ⟨"const-r2c5c30d2b99c9e1b", "const/art160/5/a", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 303, none, none⟩,
+  ⟨"const-r191481c9b879bd08", "const/art160/5/b", "1d48c15f167a9338ccbfe0360cb9d03a075715f6cdb8b8d806024255ff5c2760", 303, none, none⟩,
+  ⟨"const-r31049a5e0b77727e", "const/art160/5/b", "3f70235a76e417802d4a19408f8cc1ee22111bb804c19a0e1d5127426944baca", 303, none, none⟩,
+  ⟨"const-r8da0d95eea25f048", "const/art160/7", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 303, none, none⟩,
+  ⟨"const-r933b819bc86367ad", "const/art161e/1", "104aeb426743a5c16639de5519add5614ef741a04787a4e48dbe3a8ee8458516", 309, none, none⟩,
+  ⟨"const-rd4e49071301c4ab8", "const/art161e/1", "94436e1bdd3b328c243cc58510366817c09598f232f9ecd2f02febfa869aea41", 309, none, none⟩,
+  ⟨"const-ra30fe97b67ee2e80", "const/art162/3", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 313, none, none⟩,
+  ⟨"const-r35f9d68f16e36cb2", "const/art162/3", "592b9df36e043797dc434cab929f79b754681b61f4d755226afd754470cc9f22", 313, none, none⟩,
+  ⟨"const-rb444b655b2d5356d", "const/art162/3", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 313, none, none⟩,
+  ⟨"const-ra5fb1dfe811069f1", "const/art180/1", "62923fc049a384ec1d193aa46fda4cbe6e0e741e9cb459766c3c89dd3bc1b999", 325, none, none⟩,
+  ⟨"const-r31ac9c6dcac48b82", "const/schedule2/parti/item1/1/a", "92e9468dc98e0022270f443385ebe9abb35b568c10b9440121566c4a9b4a71d3", 333, none, none⟩,
+  ⟨"const-r45ee2416166b00df", "const/schedule2/partii/item2/3", "9c42b9cc6d653e92adde6b1724c2a135d78e7b72058f20539092a58cad1012b4", 338, none, none⟩,
+  ⟨"const-r1b0bfa370728c477", "const/schedule2/partiii/item4/2", "a3582973dac612bfdfb63fa4d84dce78ab5d624bc5207cdb5a4d51ffd2cf09c7", 338, none, none⟩,
+  ⟨"const-r0ed556a9d7f36cb4", "const/schedule8/partiii/item22", "a04fb98f6bea532ab4a9f9b663d3c8842e8e67058d632b62bbc2781f0cad4f9b", 385, some "const/schedule8/partiii/item22/b", some "const/schedule8"⟩,
+  ⟨"const-r4b716fde96860108", "const/schedule9/listi/item4/e", "841f6154e0d3a96acca48dc2408bb9ece09de7bfc071f64eb49410f173173f84", 389, some "const/schedule9/listi/item4/ii", some "const/schedule9"⟩,
+  ⟨"const-r0209794097d36993", "const/schedule10/partii/item3/a", "75052a8eaff67cfceda4a0d226b26c5776fe96285946aea7ddf3799e7f7f4c4e", 408, none, none⟩,
+  ⟨"const-ra530bf019cf96809", "const/schedule10/partiv/item2/1/a", "104aeb426743a5c16639de5519add5614ef741a04787a4e48dbe3a8ee8458516", 412, none, none⟩,
+  ⟨"const-r1b5e155e6d8336bd", "const/schedule13/parti/item1", "104aeb426743a5c16639de5519add5614ef741a04787a4e48dbe3a8ee8458516", 424, none, none⟩,
+  ⟨"const-r8d9d244a97d6523b", "const/schedule13/partii/item6", "c5d1f2daba7e406e2cf3d84e4002ff99f91d962ebf03dff299825492b033a3ee", 428, none, none⟩
+]
+
+end MyLaw.Refs.Const

@@ -1,0 +1,6 @@
+name = "MalaysiaLaw"
+version = "0.1.0"
+defaultTargets = ["MyLaw"]
+
+[[lean_lib]]
+name = "MyLaw"

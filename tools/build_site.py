@@ -1,0 +1,250 @@
+"""Build the findings-only site from the tracked publication records."""
+
+import re
+from collections import Counter
+from html import escape as h
+from pathlib import Path
+from shutil import copyfile
+
+from acquire import PORTAL, SOURCES, source_url
+from common import ROOT, load
+
+SITE = ROOT / "site"
+ASSETS = Path(__file__).resolve().parent / "site"
+VERDICTS = {"genuine": "Genuine fault", "historical": "Historical reference"}
+DISCLAIMER = " ".join((ROOT / "DISCLAIMER").read_text(encoding="utf-8").split())
+NAV = {"index.html": "Overview", "findings.html": "Findings", "stats.html": "Stats", "about.html": "About"}
+
+
+def read_records():
+    documents = load(ROOT / "results/sources.json")
+    findings = load(ROOT / "results/faults.json")
+    if documents.keys() != SOURCES.keys():
+        raise ValueError("Publication sources differ from the acquisition list")
+
+    seen = set()
+    for row in findings:
+        key = row["id"]
+        doc = documents[row["document"]]
+        if not re.fullmatch(r"[a-f0-9]{16}", key) or key in seen:
+            raise ValueError(f"Invalid or duplicate finding ID: {key}")
+        if row["verdict"] not in VERDICTS or not 0 < len(row["quote"]) <= 200:
+            raise ValueError(f"Invalid verdict or quote length for {key}")
+        if not 1 <= row["page"] <= row["end_page"] <= doc["pages"]:
+            raise ValueError(f"Invalid PDF page for {key}")
+        if row["source_url"] != pdf_link(row["document"], doc, row["page"])[0]:
+            raise ValueError(f"Incorrect source URL for {key}")
+        seen.add(key)
+    return documents, findings
+
+
+def pdf_link(key, doc, page=None):
+    url = source_url(key)
+    if doc["http_status"] != 200:
+        return PORTAL + "/", f"Open the AGC portal (PDF HEAD returned {doc['http_status']})"
+    if page is None:
+        return url, "Open the official PDF"
+    return f"{url}#page={page}", f"Open the PDF at page {page}"
+
+
+def link(url, text):
+    return f'<a href="{h(url)}">{h(text)}</a>'
+
+
+def page(title, body, current, prefix=""):
+    nav = []
+    for filename, label in NAV.items():
+        active = ' aria-current="page"' if current == filename else ""
+        nav.append(f'      <a href="{prefix}{filename}"{active}>{label}</a>')
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{h(title)} | Malaysia Law in Lean</title>
+  <link rel="stylesheet" href="{prefix}site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="{prefix}index.html">Malaysia Law in Lean</a>
+      <nav aria-label="Main navigation">
+{chr(10).join(nav)}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1 id="content" tabindex="-1">{h(title)}</h1>
+{body}
+  </main>
+  <footer class="wrap">
+    <p>{h(DISCLAIMER, quote=False)}</p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def overview(findings, documents):
+    counts = Counter(row["verdict"] for row in findings)
+    sources = "\n".join(
+        f'      <li>{link(f"about.html#{key}", doc["title"])}'
+        f'<span>{h(doc["reprint_as_at"])}</span></li>'
+        for key, doc in documents.items()
+    )
+    return f"""    <p class="lede">An audit of cross-references in seven Malaysian federal law reprints using Lean 4.</p>
+    <dl class="totals">
+      <div><dt>Flagged records</dt><dd>{len(findings)}</dd></div>
+      <div><dt>Genuine faults</dt><dd>{counts["genuine"]}</dd></div>
+      <div><dt>Historical references</dt><dd>{counts["historical"]}</dd></div>
+    </dl>
+    <p><a class="primary" href="findings.html">Browse the findings</a></p>
+    <section>
+      <h2>Reprints in the audit</h2>
+      <ul class="sources">
+{sources}
+      </ul>
+    </section>"""
+
+
+def badge(verdict):
+    return f'<span class="badge {verdict}">{VERDICTS[verdict]}</span>'
+
+
+def finding_list(findings, documents):
+    options = "\n".join(
+        f'          <option value="{key}">{h(doc["title"])}</option>' for key, doc in documents.items()
+    )
+    entries = []
+    for row in findings:
+        key, verdict, doc = row["id"], row["verdict"], row["document"]
+        entries.append(f"""      <li data-finding="{key}" data-verdict="{verdict}" data-document="{doc}">
+        <h2>{link(f"finding/{key}.html", row["location_id"])}</h2>
+        <p class="meta">{h(documents[doc]["title"])} · PDF page {row["page"]}</p>
+        <p class="citation"><q>{h(row["quote"])}</q></p>
+        {badge(verdict)}
+      </li>""")
+    return f"""    <p class="lede">Browse the flagged records by verdict and source document.</p>
+    <div class="filters" hidden>
+      <label for="verdict">Verdict</label>
+      <select id="verdict">
+        <option value="">All verdicts</option>
+        <option value="genuine">Genuine faults</option>
+        <option value="historical">Historical references</option>
+      </select>
+      <label for="document">Document</label>
+      <select id="document">
+        <option value="">All documents</option>
+{options}
+      </select>
+    </div>
+    <p id="match-count" role="status">{len(findings)} findings</p>
+    <ol id="findings" class="findings">
+{chr(10).join(entries)}
+    </ol>
+    <script src="filter.js" defer></script>"""
+
+
+def finding_detail(row, doc):
+    page_number = str(row["page"])
+    if row["page"] != row["end_page"]:
+        page_number += f'–{row["end_page"]}'
+    source = link(*pdf_link(row["document"], doc, row["page"]))
+    return f"""    <p>{badge(row["verdict"])}</p>
+    <p class="lede">{h(doc["title"])}</p>
+    <dl class="details">
+      <div><dt>Reprint date</dt><dd>{h(doc["reprint_as_at"])}</dd></div>
+      <div><dt>PDF page</dt><dd>{page_number}</dd></div>
+      <div><dt>Source</dt><dd>{h(doc["source"])}</dd></div>
+    </dl>
+    <h2>Printed reference</h2>
+    <blockquote><p>{h(row["quote"])}</p></blockquote>
+    <h2>Reason for verdict</h2>
+    <p>{h(row["reason"])}</p>
+    <p class="meta">{h(row["note"])}</p>
+    <p>{source}</p>
+    <p><a href="../findings.html">Back to all findings</a></p>"""
+
+
+def stats(findings, documents):
+    by_doc = Counter((row["document"], row["verdict"]) for row in findings)
+    table = []
+    for key, doc in documents.items():
+        table.append(f"""        <tr>
+          <th scope="row">{link(f"about.html#{key}", doc["title"])}</th>
+          <td>{by_doc[key, "genuine"]}</td><td>{by_doc[key, "historical"]}</td>
+        </tr>""")
+    counts = Counter(row["verdict"] for row in findings)
+    evidence = load(ROOT / "results/verification.json")
+    return f"""    <table>
+      <caption>Findings by reprint and reviewed verdict</caption>
+      <thead><tr>
+        <th scope="col">Reprint</th><th scope="col">Genuine</th><th scope="col">Historical</th>
+      </tr></thead>
+      <tbody>
+{chr(10).join(table)}
+      </tbody>
+      <tfoot><tr>
+        <th scope="row">Total</th><td>{counts["genuine"]}</td><td>{counts["historical"]}</td>
+      </tr></tfoot>
+    </table>
+    <p>{evidence["table_checked"]} of {len(findings)} findings have a Lean lookup certificate.
+    The remaining finding is an editorial note about repeal.</p>
+    <p>Two rows record the two targets of one printed reference in the Employment Act.</p>"""
+
+
+def about(documents):
+    sources = []
+    for key, doc in documents.items():
+        label = "Amendments through" if doc["date_basis"] == "cover amendments through" else "As at"
+        act = f" (Act {key[3:]})" if key.startswith("act") else ""
+        sources.append(f"""    <section class="source" id="{key}">
+      <h3>{h(doc["title"] + act)}</h3>
+      <p>{label} {h(doc["reprint_as_at"])} · {link(*pdf_link(key, doc))}</p>
+    </section>""")
+    return f"""    <h2>How to read a verdict</h2>
+    <p>A genuine fault is a citation that appears broken or outdated in the reviewed reprint.
+    A historical reference points to earlier law in a context where that reference makes sense.</p>
+    <p>Lean checks target lookups against provision tables produced from the English reprints.
+    Later amendments, legal effect, the authoritative language and completeness of extraction
+    are outside this check.</p>
+    <h2>Sources and reprint dates</h2>
+    <p>Source: Attorney General's Chambers, Malaysia.</p>
+{chr(10).join(sources)}
+    <h2>Terms of use of source</h2>
+    <p>AGC's terms describe downloads for reference. Section 3 of the Copyright Act 1987
+    excludes official legislative texts from the definition of a literary work. The portal
+    gives no explicit licence to republish its reprints, whose editorial material may have
+    a different status. This publication includes only short citation excerpts.</p>
+    <p><a href="{PORTAL}/tnc.php">AGC terms of use</a></p>
+    <p>The MIT licence covers Shinn Chong's code and findings. AGC asserts copyright in its
+    publications. The licence excludes law text and AGC reprints.</p>"""
+
+
+def main():
+    documents, findings = read_records()
+    pages = {
+        "index.html": page("Malaysian federal law in Lean 4", overview(findings, documents), "index.html"),
+        "findings.html": page("Findings", finding_list(findings, documents), "findings.html"),
+        "stats.html": page("Stats", stats(findings, documents), "stats.html"),
+        "about.html": page("About and terms", about(documents), "about.html"),
+    }
+    for row in findings:
+        name = f'finding/{row["id"]}.html'
+        body = finding_detail(row, documents[row["document"]])
+        pages[name] = page(row["location_id"], body, None, "../")
+    for name, contents in pages.items():
+        destination = SITE / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(contents, encoding="utf-8")
+    for stale in (SITE / "finding").glob("*.html"):
+        if re.fullmatch(r"[a-f0-9]{16}", stale.stem) and f"finding/{stale.name}" not in pages:
+            stale.unlink()
+    for filename in ("site.css", "filter.js"):
+        copyfile(ASSETS / filename, SITE / filename)
+    print(f"Built {len(pages)} pages for {len(findings)} findings from {len(documents)} reprints.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,23 @@
+{
+  "total": 26,
+  "by_family": {
+    "logic": 0,
+    "numbering": 0,
+    "outdated": 1,
+    "reference": 25,
+    "wording": 0
+  },
+  "by_kind": {
+    "dangling_reference": 5,
+    "editorial_repeal_note": 1,
+    "reference_to_inactive": 20
+  },
+  "by_basis": {
+    "mechanical": 1,
+    "table-checked": 25
+  },
+  "by_verdict": {
+    "historical": 16,
+    "genuine": 10
+  }
+}

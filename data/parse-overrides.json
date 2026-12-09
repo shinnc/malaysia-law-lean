@@ -1,0 +1,14 @@
+{
+  "const": {
+    "selected_extracts": {"unit": "const/schedule11", "page": 414, "quote": "Provisions of the Interpretation and General Clauses Ordinance 1948"}
+  },
+  "act709": {
+    "continued_footnote": {"page": 100, "quote": "Any code of practice registered and issued by the Commissioner", "font_below": 11}
+  },
+  "act265": {
+    "continued_table_header": {"page": 108, "quote": "Employee Provision of the Act not applicable", "skip_lines": 2}
+  },
+  "act574": {
+    "small_print": {"page": 249, "quote": "see section 39 of the Abolition of Mandatory Death Penalty Act 2023", "font_below": 11}
+  }
+}

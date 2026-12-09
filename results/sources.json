@@ -1,0 +1,72 @@
+{
+  "const": {
+    "title": "Federal Constitution",
+    "reprint_as_at": "2025-11-30",
+    "date_basis": "printed as at",
+    "pages": 456,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "69fd2742ab6705562c006286a78858682e81016ac4808f72c18d887308032c2c",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2630992_BI/REPRINT%202025%20-%20BI%20WJW25%EF%80%A20908%20Teks%20B5.pdf",
+    "http_status": 200
+  },
+  "act388": {
+    "title": "Interpretation Acts 1948 and 1967",
+    "reprint_as_at": "2015-05-01",
+    "date_basis": "printed as at",
+    "pages": 94,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "e84fa9d767ebb9ca4e327a54e0a287a24577c446be4f940b6f70d75f9d45b9aa",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/16312_BI/Act%20388%20%28Muktamad%29.pdf",
+    "http_status": 200
+  },
+  "act136": {
+    "title": "Contracts Act 1950",
+    "reprint_as_at": "2006-01-01",
+    "date_basis": "cover amendments through",
+    "pages": 91,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "2f419d27513969f67281e18ea2d17e72c6344fc19ac148cc92bf79c0d8f6fe98",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+    "http_status": 200
+  },
+  "act709": {
+    "title": "Personal Data Protection Act 2010",
+    "reprint_as_at": "2026-09-15",
+    "date_basis": "printed as at",
+    "pages": 102,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "765d4a480248f9dcfc6ee0387e1d2df3a55ecf110b6a9c781be06bc8e6fdcfea",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3301061_BI/Act%20709%20%28Reprint%202026%29.pdf",
+    "http_status": 200
+  },
+  "act265": {
+    "title": "Employment Act 1955",
+    "reprint_as_at": "2023-08-01",
+    "date_basis": "printed as at",
+    "pages": 121,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "6ef0ba72dc9c149c474d7989b8c3b39168c753472d11a64d720bd227e12a3bf7",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf",
+    "http_status": 200
+  },
+  "act56": {
+    "title": "Evidence Act 1950",
+    "reprint_as_at": "2017-11-01",
+    "date_basis": "printed as at",
+    "pages": 108,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "bf79eead394478ac25dcd7a6f53f9db1cc05acefe2a380abce65769daf969698",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/reprint%20Act%2056%20%28Reprint%202017%29.pdf",
+    "http_status": 200
+  },
+  "act574": {
+    "title": "Penal Code",
+    "reprint_as_at": "2023-07-04",
+    "date_basis": "printed as at",
+    "pages": 313,
+    "source": "Attorney General's Chambers, Malaysia",
+    "sha256": "120212a0d9a460c89e23cab50d962a7ff9c211c270cd66c3a675bf45f1406650",
+    "pdf_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1841145_BI/WJW23%EF%80%A21011%20Act%20574.pdf",
+    "http_status": 200
+  }
+}

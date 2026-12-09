@@ -1,0 +1,19 @@
+{
+  "const": {
+    "outer_part": {"unit": "const/schedule9", "page": 389, "quote": "the Armed Forces Council and the Commissions to which Part X applies"},
+    "historical_order": {"page": 315, "quote": "Any order made under Clause (4)", "prefix_pattern": "\\bAny order made under\\s*$"},
+    "historical_footnote": {"page": 50, "quote": "registration under Article 16a or 17**", "prefix_pattern": "\\b(?:registration|enrolments?|cancellation) under\\s*$"}
+  },
+  "act388": {
+    "repeal_table": {"unit": "act388/schedule1", "page": 84, "quote": "FIRST SCHEDULE"},
+    "applied_act": {"unit": "act388/schedule2", "page": 85, "quote": "PART I of this Act [Interpretation Act 1967]", "target_document": "act388"},
+    "historical_part": {"unit": "act388/partii", "page": 44, "quote": "PART II of this Act [Interpretation and General Clauses Ordinance 1948]"}
+  },
+  "act265": {
+    "repeal_table": {"unit": "act265/schedule2", "page": 109, "quote": "The whole, except section 1"},
+    "act_provision_table": {"unit": "act265/schedule1", "page": 108, "quote": "Provision of the Act not applicable"}
+  },
+  "act574": {
+    "continuation": {"unit": "act574/s86/1", "page": 51, "quote": "in a case falling under", "prefix_pattern": "\\bin a case falling under\\s*$"}
+  }
+}

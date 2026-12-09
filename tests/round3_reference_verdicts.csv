@@ -1,0 +1,49 @@
+document,page,location,quote,target,resolution,reviewed_wrong_targets
+const,127,const/art71/5,section 2 or section 4,const/schedule8/parti/item2,resolved,const/art2 const/art4
+const,127,const/art71/5,section 2 or section 4,const/schedule8/parti/item4,resolved,const/art2 const/art4
+const,193,const/art112d/1,section 1,const/schedule10/partiv/item1,resolved,const/art1
+const,197,const/art112d/5/proviso1,"sections 4, 7 and 8",const/schedule10/partv/item4,resolved,const/art4
+const,197,const/art112d/5/proviso1,"sections 4, 7 and 8",const/schedule10/partv/item7,resolved,const/art7
+const,197,const/art112d/5/proviso1,"sections 4, 7 and 8",const/schedule10/partv/item8,resolved,const/art8
+const,197,const/art112d/5/proviso1,section 5 or 6,const/schedule10/partv/item5,resolved,const/art5
+const,197,const/art112d/5/proviso1,section 5 or 6,const/schedule10/partv/item6,resolved,const/art6
+const,303,const/art160/5/b,Clause 135(2) of the said Agreement,,out_of_corpus,const/art135/2
+const,313,const/art162/3,Clause 135 of the said Agreement,,out_of_corpus,const/art135
+const,291,const/art159a,Part IV of the Malaysia Act,,out_of_corpus,const/partiv
+act574,51,act574/s86/1,sections 347 and 348 of the Criminal Procedure Code [Act 593],,out_of_corpus,act574/s347 act574/s348
+act574,99,act574/s130ta,"sections 173a, 293 and 294 of the Criminal Procedure Code",,out_of_corpus,act574/s293 act574/s294
+act574,158,act574/s298a/2,Sections 173a and 294 of the Criminal Procedure Code,,out_of_corpus,act574/s294
+const,391,const/schedule9/listi/item6/e,item 1 in the State List,const/schedule9/listii/item1,resolved,const/schedule9/listi/item1
+const,391,const/schedule9/listi/item6/e,item 13 of the Supplement to State List for States of Sabah and Sarawak,const/schedule9/listiia/item13,resolved,const/schedule9/listi/item13
+const,393,const/schedule9/listi/item8/j,item 2(c) in the State List,const/schedule9/listii/item2/c,resolved,const/schedule9/listi/item2/c
+const,397,const/schedule9/listi/item27,"items 15, 16 and 17 of the Supplement to State List for States of Sabah and Sarawak",const/schedule9/listiia/item15,resolved,const/schedule9/listi/item15 const/schedule9/listi/item16 const/schedule9/listi/item17
+const,397,const/schedule9/listi/item27,"items 15, 16 and 17 of the Supplement to State List for States of Sabah and Sarawak",const/schedule9/listiia/item16,resolved,const/schedule9/listi/item15 const/schedule9/listi/item16 const/schedule9/listi/item17
+const,397,const/schedule9/listi/item27,"items 15, 16 and 17 of the Supplement to State List for States of Sabah and Sarawak",const/schedule9/listiia/item17,inactive,const/schedule9/listi/item15 const/schedule9/listi/item16 const/schedule9/listi/item17
+const,291,const/art159/4/a,Part III of the Second,const/schedule2/partiii,resolved,const/partiii
+const,193,const/art112c/2,the said Part IV,const/schedule10/partiv,resolved,const/partiv
+const,193,const/art112c/2,the said Part V,const/schedule10/partv,resolved,const/partv
+const,195,const/art112d/1,the said Part IV,const/schedule10/partiv,resolved,const/partiv
+const,193,const/art112c/2,section 3 or 4 of the said Part V,const/schedule10/partv/item3,resolved,
+const,193,const/art112c/2,section 3 or 4 of the said Part V,const/schedule10/partv/item4,resolved,
+const,195,const/art112d/1/proviso1,subsection (2) of section 1 of the said Part IV,const/schedule10/partiv/item1/2,resolved,
+const,299,const/art160/2/def-ruler/b,Clause (2) of Article 181,const/art181/2,resolved,
+const,299,const/art160/2/def-ruler/b,the Third and Fifth Schedules,const/schedule3,resolved,
+const,299,const/art160/2/def-ruler/b,the Third and Fifth Schedules,const/schedule5,resolved,
+const,401,const/schedule9/listiia,Article 95b(1)(a),const/art95b/1/a,resolved,
+const,403,const/schedule9/listiiia,Article 95b(1)(b),const/art95b/1/b,resolved,
+const,338,const/schedule2/partiii/item4/3,Clause (2) of Article 19a,const/art19a/2,inactive,
+const,338,const/schedule2/partiii/item4/3,Clause (4) of Article 19a,const/art19a/4,inactive,
+const,30,const/art10/3a,paragraph (c) of Clause (2),const/art10/2/c,resolved,
+const,30,const/art10/3a,Clause (3),const/art10/3,resolved,
+const,57,const/art26b/2,paragraph (b) of Clause (1) of Article 26,const/art26/1/b,resolved,
+const,57,const/art26b/2,Article 26a,const/art26a,resolved,
+const,133,const/art76/4,paragraph (b) of Clause (1),const/art76/1/b,resolved,
+const,133,const/art76/4,Clause (3),const/art76/3,resolved,
+const,291,const/art159/5,Clause (4) of Article 63,const/art63/4,resolved,
+const,291,const/art159/5,Article 70,const/art70,resolved,
+const,291,const/art159/5,Clause (4) of Article 72,const/art72/4,resolved,
+const,291,const/art159/5,"Article 152, or 153",const/art152,resolved,
+const,291,const/art159/5,"Article 152, or 153",const/art153,resolved,
+const,293,const/art159a,Clause (1) of Article 4,const/art4/1,resolved,
+const,293,const/art159a,Articles 159 and 161e,const/art159,resolved,
+const,293,const/art159a,Articles 159 and 161e,const/art161e,resolved,
