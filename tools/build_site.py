@@ -8,9 +8,15 @@ from shutil import copyfile
 
 from acquire import PORTAL, SOURCES, source_url
 from common import ROOT, load
+from landing import DESCRIPTION, landing
 
 SITE = ROOT / "site"
 ASSETS = Path(__file__).resolve().parent / "site"
+REPO_URL = None
+LANDING_FONTS = (
+    "OFL.txt", "caveat-latin-700-normal.woff2",
+    "newsreader-latin-400-normal.woff2", "newsreader-latin-600-normal.woff2",
+)
 VERDICTS = {"genuine": "Genuine fault", "historical": "Historical reference"}
 DISCLAIMER = " ".join((ROOT / "DISCLAIMER").read_text(encoding="utf-8").split())
 NAV = {"index.html": "Overview", "findings.html": "Findings", "stats.html": "Stats", "about.html": "About"}
@@ -51,31 +57,52 @@ def link(url, text):
     return f'<a href="{h(url)}">{h(text)}</a>'
 
 
-def page(title, body, current, prefix=""):
+def page(title, body, current, prefix="", *, is_landing=False):
     nav = []
     for filename, label in NAV.items():
         active = ' aria-current="page"' if current == filename else ""
         nav.append(f'      <a href="{prefix}{filename}"{active}>{label}</a>')
+    head = ""
+    body_class = ""
+    main = '  <main class="wrap">'
+    heading = f'\n    <h1 id="content" tabindex="-1">{h(title)}</h1>'
+    anchors = ""
+    if is_landing:
+        head = f'''
+  <meta name="description" content="{h(DESCRIPTION)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{h(title)}">
+  <meta property="og:description" content="{h(DESCRIPTION)}">
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>'''
+        body_class = ' class="landing"'
+        main = '  <main class="landing-wrap" id="content" tabindex="-1">'
+        heading = ""
+        anchors = '''
+      <nav class="chapter-nav" aria-label="On this page">
+        <a href="#eli5">ELI5</a>
+        <a href="#how">Method</a>
+        <a href="#reproduce">Reproduce</a>
+      </nav>'''
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{h(title)} | Malaysia Law in Lean</title>
-  <link rel="stylesheet" href="{prefix}site.css">
+  <link rel="stylesheet" href="{prefix}site.css">{head}
 </head>
-<body>
+<body{body_class}>
   <a class="skip" href="#content">Skip to content</a>
   <header class="mast">
     <div class="wrap">
       <a class="brand" href="{prefix}index.html">Malaysia Law in Lean</a>
       <nav aria-label="Main navigation">
 {chr(10).join(nav)}
-      </nav>
+      </nav>{anchors}
     </div>
   </header>
-  <main class="wrap">
-    <h1 id="content" tabindex="-1">{h(title)}</h1>
+{main}{heading}
 {body}
   </main>
   <footer class="wrap">
@@ -84,28 +111,6 @@ def page(title, body, current, prefix=""):
 </body>
 </html>
 """
-
-
-def overview(findings, documents):
-    counts = Counter(row["verdict"] for row in findings)
-    sources = "\n".join(
-        f'      <li>{link(f"about.html#{key}", doc["title"])}'
-        f'<span>{h(doc["reprint_as_at"])}</span></li>'
-        for key, doc in documents.items()
-    )
-    return f"""    <p class="lede">An audit of cross-references in seven Malaysian federal law reprints using Lean 4.</p>
-    <dl class="totals">
-      <div><dt>Flagged records</dt><dd>{len(findings)}</dd></div>
-      <div><dt>Genuine faults</dt><dd>{counts["genuine"]}</dd></div>
-      <div><dt>Historical references</dt><dd>{counts["historical"]}</dd></div>
-    </dl>
-    <p><a class="primary" href="findings.html">Browse the findings</a></p>
-    <section>
-      <h2>Reprints in the audit</h2>
-      <ul class="sources">
-{sources}
-      </ul>
-    </section>"""
 
 
 def badge(verdict):
@@ -224,8 +229,16 @@ def about(documents):
 
 def main():
     documents, findings = read_records()
+    counts = load(ROOT / "results/landing-stats.json")
+    notebook = landing(findings, documents, counts, REPO_URL)
+    notebook = "\n".join(line.rstrip() for line in notebook.strip("\n").splitlines())
     pages = {
-        "index.html": page("Malaysian federal law in Lean 4", overview(findings, documents), "index.html"),
+        "index.html": page(
+            "Malaysian law, checked by a proof assistant",
+            notebook,
+            "index.html",
+            is_landing=True,
+        ),
         "findings.html": page("Findings", finding_list(findings, documents), "findings.html"),
         "stats.html": page("Stats", stats(findings, documents), "stats.html"),
         "about.html": page("About and terms", about(documents), "about.html"),
@@ -241,7 +254,10 @@ def main():
     for stale in (SITE / "finding").glob("*.html"):
         if re.fullmatch(r"[a-f0-9]{16}", stale.stem) and f"finding/{stale.name}" not in pages:
             stale.unlink()
-    for filename in ("site.css", "filter.js"):
+    (SITE / "fonts").mkdir(exist_ok=True)
+    assets = ("site.css", "filter.js", "landing.css", "landing.js",
+              *(f"fonts/{filename}" for filename in LANDING_FONTS))
+    for filename in assets:
         copyfile(ASSETS / filename, SITE / filename)
     print(f"Built {len(pages)} pages for {len(findings)} findings from {len(documents)} reprints.")
 

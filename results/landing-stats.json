@@ -1,0 +1,90 @@
+{
+  "documents": {
+    "value": 7,
+    "source": "results/sources.json"
+  },
+  "reference_rows": {
+    "value": 3156,
+    "source": "MyLaw/Refs/*_referenceCount and *_uncheckedCount theorems"
+  },
+  "resolved": {
+    "value": 2990,
+    "source": "MyLaw/Refs (partition less unresolved rows)"
+  },
+  "unresolved": {
+    "value": 166,
+    "source": "MyLaw/Refs (unchecked counts plus inactive and absent proofs)"
+  },
+  "out_of_corpus": {
+    "value": 121,
+    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+  },
+  "inactive": {
+    "value": 21,
+    "source": "MyLaw/Refs/*Faults_*.lean (inactive target proofs)"
+  },
+  "context_not_supported": {
+    "value": 17,
+    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+  },
+  "absent": {
+    "value": 5,
+    "source": "MyLaw/Refs/*Faults_*.lean (absent target proofs)"
+  },
+  "ambiguous": {
+    "value": 2,
+    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+  },
+  "provisions": {
+    "value": 6902,
+    "source": "MyLaw/Data/*.lean (provision records)"
+  },
+  "findings": {
+    "value": 26,
+    "source": "results/faults.csv"
+  },
+  "genuine": {
+    "value": 10,
+    "source": "results/faults.csv"
+  },
+  "historical": {
+    "value": 16,
+    "source": "results/faults.csv"
+  },
+  "textual_faults": {
+    "value": 8,
+    "source": "results/faults.csv (distinct genuine citations)"
+  },
+  "editorial_notes": {
+    "value": 1,
+    "source": "results/faults.csv"
+  },
+  "theorems": {
+    "value": 1010,
+    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+  },
+  "public_theorems": {
+    "value": 844,
+    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+  },
+  "private_theorems": {
+    "value": 166,
+    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+  },
+  "source_theorems": {
+    "value": 971,
+    "source": "MyLaw/**/*.lean (theorem declarations)"
+  },
+  "live_theorems": {
+    "value": 751,
+    "source": "MyLaw/Refs/*.lean (allLive proofs)"
+  },
+  "failure_theorems": {
+    "value": 26,
+    "source": "MyLaw/Refs/*Faults_*.lean (inactive and absent target proofs)"
+  },
+  "build_jobs": {
+    "value": 85,
+    "source": "docs/VERIFICATION.md (lake build output)"
+  }
+}

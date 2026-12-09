@@ -48,6 +48,11 @@ Ran 2 tests in 1.325s
 OK
 ```
 
+A count of the archived regeneration's Stage 4 reference export confirmed
+121 out-of-corpus, 17 context-not-supported, and 2 ambiguous target rows.
+The remaining unresolved rows comprise 21 inactive and 5 absent targets.
+The public Lean tables retain the first three outcomes as one unchecked group.
+
 The regenerated Lean files matched the public files byte for byte. An
 independent comparison recomputed 6,902 provision digests and checked all
 6,311 generated reference rows covering 3,156 distinct references. All 118

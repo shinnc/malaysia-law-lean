@@ -7,3 +7,8 @@ copyright in its publications. This repository contains no AGC reprints.
 
 Sources and reprint dates are in README.md and results/sources.json. The portal
 terms are available at https://lom.agc.gov.my/tnc.php.
+
+Caveat and Newsreader are distributed under SIL Open Font License 1.1.
+The bundled Latin WOFF2 files come from the @fontsource/caveat and
+@fontsource/newsreader npm packages. See site/fonts/OFL.txt for the
+copyright notices and licence texts.
