@@ -14,6 +14,9 @@ Build completed successfully (85 jobs).
 Lake exit 0, 137.35 s wall, 5429.5 MiB maximum child RSS
 ```
 
+A second build used an elan cache copied into scratch. It completed 85 jobs,
+exit 0, in 0.17 seconds with the existing public build artifacts.
+
 `tools/audit.sh`, `lake env lean tests/ReferenceCounts.lean`, and
 `lake env lean tests/AuditAll.lean` passed. The source audit scanned 84 Lean
 files. The all-theorem audit found 844 public and 166 private theorems.
@@ -57,13 +60,19 @@ download was intentionally skipped.
 `uv run --frozen python tools/build_site.py` reported
 `Built 30 pages for 26 findings from 7 reprints.`
 
+A scratch `git clone` contained no raw or parsed data, local results, Lean
+cache, or Python environment. There, `uv run --offline --frozen --python 3.11.14
+python tools/build_site.py` produced the same 30 pages. The link checker
+passed and `git diff --exit-code` exited 0.
+
 On port 8790 at the root and port 8791 under `/malaysia-law-lean-public/`,
 curl returned HTTP 200 for `index.html`, `findings.html`,
 `finding/9639295c2591106e.html`, and `about.html`, which lists every PDF.
 The link checker reported 30 exact footers, 26 findings, and 278 valid
 relative links and anchors. At both mount points, all 32 files and the
 directory index returned HTTP 200 with matching bytes. The findings page
-also loaded through a local file URL.
+also loaded through a local file URL. After shutdown, ports 8790, 8791 and
+8792 had no listeners.
 
 The served filter script ran in jsdom. All 26 entries appeared before
 filtering and after reset. It showed 10 genuine entries, 5 genuine Employment
@@ -88,6 +97,13 @@ The fragment asks the reader's PDF viewer to open physical page 50.
 | act574 | 200 |
 
 ## Text and history scan
+
+`git log --all --stat` and `git ls-tree -r --name-only` for each commit
+showed zero PDFs and zero prohibited raw, parsed, brief, review, and cache
+paths. The same scan covered the public working tree. The repository has
+no configured remote. The workspace policy denied direct creation of
+the publication folder's Git metadata, so the fresh `main` history uses
+external metadata in the private scratch folder.
 
 The fixed-seed scan chose 50 of 3,839 candidate sentences longer than 80
 characters from the seven archived parsed structure files. Fixed-string
