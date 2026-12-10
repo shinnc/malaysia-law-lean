@@ -113,7 +113,6 @@ footer {
   color: var(--muted);
   font: 1rem/1.5 var(--body);
 }
-footer p { max-width: 76ch; }
 
 h1, h2, h3 { text-wrap: balance; overflow-wrap: anywhere; }
 h1 { margin: 0 0 .8rem; font: 700 clamp(2.9rem, 8vw, 5.25rem)/.98 var(--hand); }
