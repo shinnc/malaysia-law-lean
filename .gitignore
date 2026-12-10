@@ -18,3 +18,4 @@ BRIEF-*.md
 *.png
 node_modules/
 .pytest_cache/
+.wrangler/

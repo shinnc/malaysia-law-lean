@@ -9,6 +9,9 @@ from urllib.request import urlopen
 
 from build_site import DISCLAIMER, SITE, SITE_URL, read_records
 
+NOT_FOUND = SITE / "404.html"
+FOOTER_LINK = "Source code on GitHub"
+
 
 def css_references(path):
     return re.findall(r"""url\(\s*['"]?([^'")\s]+)['"]?\s*\)""", path.read_text(encoding="utf-8"))
@@ -69,6 +72,7 @@ def main():
     names = ("index", "findings", "stats", "about")
     expected = {SITE / f"{name}.html" for name in names}
     expected.update(SITE / "finding" / f"{row['id']}.html" for row in findings)
+    expected.add(NOT_FOUND)
     assert pages.keys() == expected, "Site pages differ from the publication records"
     assert pages[SITE / "findings.html"].findings == Counter(row["id"] for row in findings)
     for row in findings:
@@ -80,17 +84,24 @@ def main():
     for path, page in pages.items():
         assert max(page.ids.values()) == 1, f"Duplicate ID in {path.name}"
         footer = " ".join("".join(page.footer_text).split())
-        icon = "../favicon.svg" if path.parent != SITE else "favicon.svg"
+        prefix = "/" if path == NOT_FOUND else "../" if path.parent != SITE else ""
+        icon = f"{prefix}favicon.svg"
         assert page.icons == [icon], f"Missing or incorrect favicon in {path.name}"
         assert len(page.descriptions) == 1 and page.descriptions[0].strip(), path.name
-        assert footer == DISCLAIMER, f"Missing or different footer in {path.name}"
+        assert footer == f"{DISCLAIMER} {FOOTER_LINK}", f"Missing or different footer in {path.name}"
         for tag, attr, reference in page.links:
             url = urlsplit(reference)
+            if url.path.startswith("/") and not url.netloc:
+                assert path == NOT_FOUND, f"Root-relative link in {path.name}: {reference}"
+                target = (SITE / unquote(url.path.lstrip("/"))).resolve()
+                assert target.is_relative_to(SITE) and target.is_file(), (path, reference)
+                relative += 1
+                resources.add(target)
+                continue
             if url.scheme or url.netloc:
                 canonical = tag == "link" and attr == "href" and reference == canonical_url(path)
                 assert ((tag, attr) == ("a", "href") or canonical) and url.scheme == "https", (path, reference)
                 continue
-            assert not url.path.startswith("/"), f"Root-relative link in {path.name}: {reference}"
             target = (path.parent / unquote(url.path)).resolve() if url.path else path
             assert target.is_relative_to(SITE) and target.is_file(), (path, reference)
             if url.fragment:

@@ -91,10 +91,16 @@ def citation_label(identifier):
     return label + "".join(f"({part.upper() if part[0].isdigit() else part})" for part in parts)
 
 
-def page(title, body, current, prefix="", *, name="", description, heading=None, heading_class=None):
+def page(title, body, current, prefix="", *, name="", description, heading=None, heading_class=None,
+         not_found=False):
+    if not_found:
+        # Cloudflare serves 404.html at any missing path, including nested ones,
+        # so its links must start at the site root.
+        prefix = "/"
     slug = name if current is None else current
     canonical = SITE_URL if slug == "index.html" else SITE_URL + slug
     canonical_html = (
+        '\n  <meta name="robots" content="noindex">' if not_found else
         f'\n  <link rel="canonical" href="{h(canonical)}">'
         f'\n  <meta property="og:url" content="{h(canonical)}">'
     )
@@ -102,6 +108,7 @@ def page(title, body, current, prefix="", *, name="", description, heading=None,
     for filename, label in NAV.items():
         active = ' aria-current="page"' if current == filename else ""
         nav.append(f'      <a href="{prefix}{filename}"{active}>{label}</a>')
+    nav.append(f'      <a class="nav-github" href="{h(REPO_URL)}">GitHub</a>')
     head = f'\n  <script src="{prefix}reveal.js" defer></script>'
     main_class = "wrap data-page"
     heading_attr = f' class="{heading_class}"' if heading_class else ""
@@ -148,6 +155,7 @@ def page(title, body, current, prefix="", *, name="", description, heading=None,
   </main>
   <footer class="wrap">
     <p>{footer}</p>
+    <p class="footer-links"><a href="{h(REPO_URL)}">Source code on GitHub</a></p>
   </footer>
 </body>
 </html>
@@ -325,12 +333,28 @@ def about(documents):
 {chr(10).join(sources)}
     </section>
     <section class="data-section" data-observe>
+      <h2>Source <mark>code</mark></h2>
+      <p>The Lean proofs, the extraction pipeline and the generator for this site are public on
+      <a href="{REPO_URL}">GitHub</a>. The README there explains how to rebuild the findings and this site.</p>
+    </section>
+    <section class="data-section" data-observe>
       <h2>Terms of use and <mark>licence</mark></h2>
       <p>The <a href="{TERMS_URL}">AGC portal terms</a> distinguish online versions and print-outs from
       official printed reprints and Gazette copies. The terms direct readers to Percetakan Nasional Malaysia
       Berhad for authoritative printed Gazette copies and carry AGC’s copyright notice.</p>
       <p>This site includes only short citation excerpts. The MIT licence covers Shinn Chong’s code and findings
       and excludes law text and AGC reprints.</p>
+    </section>"""
+
+
+def not_found():
+    return """    <section class="data-section not-found" data-observe>
+      <p>The address you opened does not match a page on this site. It may have been mistyped, or the page
+      may have moved.</p>
+      <p class="not-found-actions">
+        <a class="notebook-button primary-link" href="/index.html">Go to the overview</a>
+        <a class="notebook-button" href="/findings.html">Browse the findings</a>
+      </p>
     </section>"""
 
 
@@ -360,6 +384,10 @@ def main():
             description="Read how the audit produced its verdicts, which AGC reprints it used and what the checks cover.",
         ),
     }
+    pages["404.html"] = page(
+        "Page not found", not_found(), None, name="404.html", not_found=True,
+        description="This address does not match a page on Malaysia Law in Lean. Go to the overview or browse the findings.",
+    )
     for row in findings:
         name = f'finding/{row["id"]}.html'
         body = finding_detail(row, documents[row["document"]])

@@ -15,11 +15,11 @@ from check_site import Page
 class FontsTest(unittest.TestCase):
     def test_all_pages_use_the_shared_brand_and_stylesheet(self):
         paths = sorted(SITE.rglob("*.html"))
-        self.assertEqual(len(paths), 30)
+        self.assertEqual(len(paths), 31)
         for path in paths:
             with self.subTest(page=path.relative_to(SITE)):
                 html = path.read_text(encoding="utf-8")
-                prefix = "" if path.parent == SITE else "../"
+                prefix = "/" if path == SITE / "404.html" else "../" if path.parent != SITE else ""
                 brand = (f'<a class="brand" href="{prefix}index.html">Malaysia Law in '
                          '<span class="brand-code">Lean</span></a>')
                 self.assertEqual(html.count(brand), 1)

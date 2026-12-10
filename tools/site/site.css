@@ -107,6 +107,10 @@ a:hover { text-decoration-thickness: .13em; }
 .mast .chapter-nav { display: none; }
 .chapter-nav a { color: var(--blue-ink); }
 
+.mast .nav-github { border-inline-start: 1px solid var(--rule); margin-inline-start: .2rem; }
+.footer-links { margin-block-start: .5rem; }
+.not-found-actions { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-block-start: 1.25rem; }
+
 footer {
   border-block-start: 1px solid var(--rule);
   padding-block: 1.5rem 2rem;
