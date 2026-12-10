@@ -50,12 +50,22 @@ class LandingTest(unittest.TestCase):
         self.assertEqual(page.numbers, {key: f"{value:,}" for key, value in expected.items()})
         self.assertEqual(page.counts, {key: expected[key] for key in
                                       ("documents", "reference_rows", "provisions",
-                                       "findings", "genuine", "historical")})
+                                       "findings", "genuine", "historical", "editorial")})
+
+    def test_reference_coverage(self):
+        counts = {key: item["value"] for key, item in derive().items()}
+        self.assertEqual(counts["lean_checked"], counts["resolved"] + counts["failure_theorems"])
+        self.assertEqual(counts["unchecked"], counts["out_of_corpus"] +
+                         counts["context_not_supported"] + counts["ambiguous"])
+        self.assertEqual(counts["reference_rows"], counts["lean_checked"] + counts["unchecked"])
+        self.assertEqual(counts["textual_faults"], 8)
+        self.assertEqual(counts["certified_findings"], 25)
 
     def test_findings_counts_match_csv(self):
         with (ROOT / "results/faults.csv").open(encoding="utf-8", newline="") as stream:
             counts = Counter(row["verdict"] for row in csv.DictReader(stream))
         page = LandingNumbers((ROOT / "site/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(counts, {"genuine": 9, "historical": 16, "editorial": 1})
         for verdict, count in counts.items():
             self.assertEqual(page.numbers[verdict], str(count))
         self.assertEqual(page.numbers["findings"], str(counts.total()))

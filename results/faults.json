@@ -433,9 +433,9 @@
     "current_reprint_status": "could not check",
     "historical": true,
     "reference_id": "act709-r5f0627041a38d737",
-    "note": "The AGC footnote on PDF page 12 records the repeal of the cited Act.",
-    "verdict": "genuine",
-    "reason": "The AGC editorial footnote says the Companies Act 1965 was repealed by the Companies Act 2016.",
+    "note": "The reprint footnote on PDF page 12 records the repeal of the cited Act.",
+    "verdict": "editorial",
+    "reason": "The reprint editor records the repeal of the Companies Act 1965 by the Companies Act 2016. The provision refers back to the Act under which a body was incorporated.",
     "document_title": "Personal Data Protection Act 2010",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3301061_BI/Act%20709%20%28Reprint%202026%29.pdf#page=12"
@@ -456,7 +456,7 @@
     "reference_id": "act265-rbe6d9b7790a2851b",
     "note": "Target act265/s3/a. designation absent from parsed reprint. Lean: MyLaw.Refs.Act265.act265_rbe6d9b7790a2851b_absent.",
     "verdict": "genuine",
-    "reason": "The printed reference to paragraphs 3(a) and (b) gives two unresolved targets for the same textual fault.",
+    "reason": "The printed reference to paragraphs 3(a) and (b) gives two unresolved targets for the same apparent textual fault.",
     "document_title": "Employment Act 1955",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf#page=35"
@@ -477,7 +477,7 @@
     "reference_id": "act265-rb86c6f487160125a",
     "note": "Target act265/s3/b. designation absent from parsed reprint. Lean: MyLaw.Refs.Act265.act265_rb86c6f487160125a_absent.",
     "verdict": "genuine",
-    "reason": "The printed reference to paragraphs 3(a) and (b) gives two unresolved targets for the same textual fault.",
+    "reason": "The printed reference to paragraphs 3(a) and (b) gives two unresolved targets for the same apparent textual fault.",
     "document_title": "Employment Act 1955",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf#page=35"
@@ -498,7 +498,7 @@
     "reference_id": "act265-r19cd999ac3d02fc4",
     "note": "Target act265/s60c/l. designation absent from parsed reprint. Lean: MyLaw.Refs.Act265.act265_r19cd999ac3d02fc4_absent.",
     "verdict": "genuine",
-    "reason": "The printed reference uses the letter l where the subsection designation calls for the digit 1.",
+    "reason": "The printed reference uses the letter l. The provision is labelled with the digit 1.",
     "document_title": "Employment Act 1955",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf#page=56"
@@ -519,7 +519,7 @@
     "reference_id": "act265-r24634cca7365acda",
     "note": "Target act265/s67/1. designation absent from parsed reprint. Lean: MyLaw.Refs.Act265.act265_r24634cca7365acda_absent.",
     "verdict": "genuine",
-    "reason": "Section 67 has no subsection (1).",
+    "reason": "The opening text of section 67 is printed without the designation (1), so subsection (1) has no labelled target in this reprint.",
     "document_title": "Employment Act 1955",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf#page=74"
@@ -540,7 +540,7 @@
     "reference_id": "act265-rc1b1153da88fa732",
     "note": "Target act265/s67/1. designation absent from parsed reprint. Lean: MyLaw.Refs.Act265.act265_rc1b1153da88fa732_absent.",
     "verdict": "genuine",
-    "reason": "Section 67 has no subsection (1).",
+    "reason": "The opening text of section 67 is printed without the designation (1), so subsection (1) has no labelled target in this reprint.",
     "document_title": "Employment Act 1955",
     "source": "Attorney General's Chambers, Malaysia",
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20%28Final%29.pdf#page=74"

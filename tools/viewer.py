@@ -15,7 +15,8 @@ from urllib.parse import parse_qs, quote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "tools/viewer"
 DOCUMENTS = ("const", "act56", "act136", "act265", "act388", "act574", "act709")
-VERDICTS = {"genuine": "Genuine fault", "historical": "Historical reference",
+VERDICTS = {"genuine": "Apparent drafting fault", "historical": "Historical reference",
+            "editorial": "Editorial note (not a fault)",
             "unreviewed": "Unreviewed candidate"}
 LOCAL_RESULTS = ROOT / ".local/results"
 CONTENTS_KINDS = {"part", "chapter", "division", "schedule", "list"}
@@ -348,7 +349,7 @@ Each document shows the date of the edition used in the Lean pilot.</p>
         return self.page("Findings", f"""
 <div class="intro">
   <h1>Findings</h1>
-  <p>{len(self.findings)} rows · {self.totals["genuine"]} genuine · {self.totals["historical"]} historical{unreviewed}</p>
+  <p>{len(self.findings)} rows · {self.totals["genuine"]} genuine · {self.totals["historical"]} historical · {self.totals["editorial"]} editorial{unreviewed}</p>
 </div>
 <form class="filters" action="/findings">
   <label>Verdict <select name="verdict"><option value="">All verdicts</option>
@@ -358,7 +359,7 @@ Each document shows the date of the edition used in the Lean pilot.</p>
   <button>Apply filters</button>
 </form>
 <p class="source-note">Reviewed verdicts apply to the published reprint bytes and finding IDs.
-The Act 709 editorial repeal note has a genuine verdict and an automated historical flag.</p>
+The Act 709 editorial repeal note retains its automated historical flag.</p>
 {displayed}{empty}
 <ol class="findings">{''.join(rows)}</ol>
 """, current="/findings")

@@ -136,6 +136,7 @@ mark { background: #ffe2a0; color: inherit; }
   border-radius: .25rem;
 }
 .badge.genuine, .badge.inactive { color: var(--fault); background: var(--fault-paper); }
+.badge.editorial { color: #344c62; background: #eaf0f5; }
 .badge.historical { color: var(--historical); background: var(--historical-paper); }
 .finding-note {
   background: #f6f4eb;

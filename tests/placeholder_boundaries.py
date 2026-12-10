@@ -3,12 +3,15 @@ import argparse
 import json
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 parser = argparse.ArgumentParser()
 parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--summary", action="store_true")
 args = parser.parse_args()
+parsed = require_parsed(args.root)
 violations = []
-for path in sorted((args.root / "data/parsed/structure").glob("*.json")):
+for path in sorted((parsed / "structure").glob("*.json")):
     units = json.loads(path.read_text())["units"]
     assert units, path
     parents = {unit["parent"] for unit in units}

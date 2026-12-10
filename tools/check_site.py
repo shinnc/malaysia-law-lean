@@ -20,6 +20,8 @@ class Page(HTMLParser):
         self.ids = Counter()
         self.findings = Counter()
         self.links = []
+        self.icons = []
+        self.descriptions = []
         self.footer = False
         self.footer_text = []
         self.feed(text)
@@ -33,6 +35,10 @@ class Page(HTMLParser):
         for attr in ("href", "src", "action"):
             if attr in attrs:
                 self.links.append((tag, attr, attrs[attr]))
+        if tag == "link" and attrs.get("rel") == "icon":
+            self.icons.append(attrs["href"])
+        if tag == "meta" and attrs.get("name") == "description":
+            self.descriptions.append(attrs["content"])
         if tag == "footer":
             self.footer = True
 
@@ -68,6 +74,9 @@ def main():
     for path, page in pages.items():
         assert max(page.ids.values()) == 1, f"Duplicate ID in {path.name}"
         footer = " ".join("".join(page.footer_text).split())
+        icon = "../favicon.svg" if path.parent != SITE else "favicon.svg"
+        assert page.icons == [icon], f"Missing or incorrect favicon in {path.name}"
+        assert len(page.descriptions) == 1 and page.descriptions[0].strip(), path.name
         assert footer == DISCLAIMER, f"Missing or different footer in {path.name}"
         for tag, attr, reference in page.links:
             url = urlsplit(reference)

@@ -4,17 +4,28 @@ This research project parses English reprints of the Federal Constitution and
 six Acts from the Attorney General's Chambers (AGC), then uses Lean 4 to check
 whether extracted cross-references resolve in the generated provision tables.
 
-The audit flagged **26 records**. Review classified **10 as genuine faults**
-and **16 as historical references**. A genuine fault is a citation that
-appears broken or outdated in the reviewed reprint. A historical reference points
-to earlier law where the surrounding text gives a reason to refer to it.
-Two records cover two targets of one printed citation. The genuine count
-includes one AGC editorial note about a repeal.
+The audit flagged **26 records**. The review classified **9 as apparent drafting
+faults**, **16 as historical references**, and **1 as an editorial note**. The
+nine genuine rows cover eight distinct apparent textual faults. Two records
+cover two targets of one printed citation. The editorial note records a repeal.
+
+## How verdicts were produced
+
+The pipeline flags candidates. An AI-assisted review checked the PDF context
+for all 26 records. The validation also records visual spot checks on selected
+pages. The publication joins the regenerated candidates to the reviewed
+verdicts and reasons in [data/verdicts.csv](data/verdicts.csv) by finding ID.
+The extraction's `historical` flag records past-use context and remains true for
+the editorial note.
+
+Parts of the pipeline, proofs, review and site were produced with AI coding
+assistants under Shinn Chong's direction. Builds and tests checked the results.
+Findings are automated and AI-assisted and have not been reviewed by a lawyer.
 
 ## Browse
 
 Open [site/index.html](site/index.html) in a browser. The findings page has
-filters for document and verdict. Each finding gives the provision ID, a short
+filters for document and verdict. Each finding gives the provision, a short
 printed reference, the reviewer’s reason, and the official PDF page. The
 [CSV](results/faults.csv) and [JSON](results/faults.json) contain the same findings.
 
@@ -22,8 +33,9 @@ printed reference, the reviewer’s reason, and the official PDF page. The
 
 Run `lake build` with the Lean version in `lean-toolchain`. The Lean proof tables
 are included. Use `uv run --frozen python tools/build_site.py` to rebuild the
-static site from its tracked inputs. [Verification results](docs/VERIFICATION.md)
-record the checks run for this release.
+static site from its tracked inputs. Allow about 6 GB of free RAM for a clean
+Lean build. The measured peak child memory and elapsed time are in the
+[verification results](docs/VERIFICATION.md).
 
 For a full local run, install `uv`, Python 3.11, `elan`, and Poppler's
 `pdftotext`. Run `scripts/regenerate.sh` from the project root to download the
@@ -35,8 +47,9 @@ output locations.
 
 A live-reference theorem checks that the generated target exists and is marked
 active. Failure certificates check that a target is absent or has an inactive
-status in the generated tables. Lean also checks provision and reference ID
-uniqueness, list counts, and that the outcome lists contain the same reference
+status in the tables selected by the Python generator. Lean does not verify
+that the generator chose the right table for a failure certificate. It also
+checks provision and reference ID uniqueness, list counts, and that the outcome lists contain the same reference
 IDs as the full generated reference list. The partition is a check on IDs.
 Lean verifies table lookups for 25 findings. The AGC editorial note has PDF
 evidence.
@@ -51,9 +64,13 @@ and separately checks printed quotes with Poppler. It emits the same text-free
 Lean format.
 
 The checks cover the English reprints at their stated dates. Parsing can miss
-citations or choose the wrong target. The checks leave later amendments, the
-authoritative language, and legal effect unverified. The
-[review summary](docs/review-summary.md) describes known parser and proof gaps.
+citations or choose the wrong target. Articles 152 and 160b of the Federal
+Constitution name Malay as the national language and provide for a prescribed
+Malay text of the Constitution to prevail in a conflict. The study leaves the
+authoritative text for each instrument, later amendments and legal effect
+unverified. Check the Malay text and applicable amendments before relying on
+a finding. The [review summary](docs/review-summary.md) describes known parser
+and proof gaps. [Source reprints](site/about.html#const).
 
 ## Sources and reprint dates
 
@@ -72,18 +89,22 @@ date through which the cover says amendments were included.
 
 [Official PDF links](site/about.html) and [source metadata](results/sources.json).
 
-## Terms of use of source
+## Terms of use and licence
 
-AGC describes downloads as for reference. Section 3 of the Copyright Act 1987
-excludes official legislative texts from the definition of a literary work.
-The portal gives no explicit licence to republish its reprints, and the status
-of its editorial material is unclear. This publication includes only short
-citation excerpts. The [MIT licence](LICENSE) covers Shinn Chong's code and
-findings. [NOTICE](NOTICE) describes the exclusions. [AGC terms of use](https://lom.agc.gov.my/tnc.php).
+The AGC portal terms distinguish online versions and print-outs from official
+printed reprints and Gazette copies. The terms direct readers to Percetakan
+Nasional Malaysia Berhad for authoritative printed Gazette copies and carry
+AGC's copyright notice. [AGC portal terms](https://lom.agc.gov.my/tnc.php).
+
+This publication includes only short citation excerpts. The MIT licence covers
+Shinn Chong's code and findings. PyMuPDF is available under AGPL 3.0 or an
+Artifex commercial licence and runs in the local pipeline. The static site
+bundles no PyMuPDF code. [LICENSE](LICENSE) · [NOTICE](NOTICE).
 
 ## Disclaimer
 
-Unofficial research project. Not legal advice. Not affiliated with or endorsed by the Attorney General's Chambers of Malaysia or the Government of Malaysia.
-Law text is not reproduced here; for the law, use the official source at lom.agc.gov.my.
-Online reprints are not the authentic Gazette text (Interpretation Acts 1948 and 1967 s.61; Revision of Laws Act 1968).
-Findings are automated and may be wrong; check against the official reprint before relying on them.
+Unofficial research project. Not legal advice. Independent of the Attorney General's Chambers (AGC) and the Government of Malaysia.
+Only short citation excerpts are quoted. the AGC portal terms distinguish its online versions and print-outs from official printed reprints and Gazette copies. Get authoritative printed Gazette copies from Percetakan Nasional Malaysia Berhad.
+Findings are automated and AI-assisted and may be wrong. Check the cited reprint and the applicable law before relying on them.
+
+[AGC portal terms](https://lom.agc.gov.my/tnc.php) · [Full disclaimer](DISCLAIMER).

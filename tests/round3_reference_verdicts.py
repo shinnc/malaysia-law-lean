@@ -6,12 +6,14 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument("root", nargs="?", type=Path, default=ROOT)
 parser.add_argument("--summary", action="store_true")
 args = parser.parse_args()
-PARSED = args.root / "data/parsed"
+PARSED = require_parsed(args.root)
 rows = json.loads((PARSED / "references.json").read_text())
 current = defaultdict(set)
 for row in rows:

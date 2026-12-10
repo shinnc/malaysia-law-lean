@@ -28,9 +28,12 @@ class RestyleTest(unittest.TestCase):
                 page = Page(markup)
                 prefix = "" if path.parent == SITE else "../"
                 stylesheets = [href for tag, attr, href in page.links
-                               if (tag, attr) == ("link", "href")]
+                               if (tag, attr) == ("link", "href") and href.endswith(".css")]
                 self.assertEqual(stylesheets, ["site.css", "landing.css"] if path.name == "index.html"
                                  else [f"{prefix}site.css"])
+                self.assertEqual(page.icons, [f"{prefix}favicon.svg"])
+                self.assertEqual(len(page.descriptions), 1)
+                self.assertTrue(page.descriptions[0])
                 for tag, attr, href in page.links:
                     if (tag, attr) == ("a", "href"):
                         continue
@@ -67,6 +70,8 @@ class RestyleTest(unittest.TestCase):
         self.assertIn('href="#verified-robot"', panels[3])
         self.assertIn('href="#proof-robot"', panels[4])
         self.assertNotIn('href="#verified-robot"', panels[4])
+        self.assertIn('aria-label="If it ends in thin air, the robot writes it down"', panels[4])
+        self.assertIn('>FLAGGED</text>', overview)
 
 
 if __name__ == "__main__":

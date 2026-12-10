@@ -35,7 +35,9 @@ The pipeline exported 26 candidates, including 25 table-checked candidates. Curr
 | editorial repeal note | 1 |
 | reference to inactive | 20 |
 
-The release adds a reviewed verdict for each record. Review classified 10
-records as genuine and 16 as historical. The AGC editorial note carries a
-genuine review verdict and an automated historical flag. See the
-[review summary](docs/review-summary.md) and the [source metadata](results/sources.json).
+The release adds a reviewed verdict for each record. Review classified nine
+records as apparent drafting faults, 16 as historical references and one as
+an editorial repeal note. The editorial note retains its automated historical
+flag. Two of the nine genuine rows cover the same printed citation, for eight
+distinct apparent textual faults. [Review summary](docs/review-summary.md) ·
+[Source metadata](results/sources.json).

@@ -2,8 +2,8 @@ Malaysia Law in Lean
 Copyright 2026 Shinn Chong
 
 The MIT licence covers Shinn Chong's code and findings only. It excludes law
-text and AGC reprints. The Attorney General's Chambers, Malaysia, asserts
-copyright in its publications. This repository contains no AGC reprints.
+text and AGC reprints. The Attorney General's Chambers, Malaysia, includes a
+copyright notice in its portal terms. This repository contains no AGC reprints.
 
 Sources and reprint dates are in README.md and results/sources.json. The portal
 terms are available at https://lom.agc.gov.my/tnc.php.
@@ -12,3 +12,8 @@ Caveat and Newsreader are distributed under SIL Open Font License 1.1.
 The bundled Latin WOFF2 files come from the @fontsource/caveat and
 @fontsource/newsreader npm packages. See site/fonts/OFL.txt for the
 copyright notices and licence texts.
+
+
+PyMuPDF is used in the local pipeline under the AGPL 3.0 or Artifex
+commercial licensing terms. Its code is not bundled in this repository or
+the static website.

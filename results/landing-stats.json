@@ -15,9 +15,17 @@
     "value": 166,
     "source": "MyLaw/Refs (unchecked counts plus inactive and absent proofs)"
   },
+  "lean_checked": {
+    "value": 3016,
+    "source": "MyLaw/Refs/*_referenceCount and *_uncheckedCount theorems"
+  },
+  "unchecked": {
+    "value": 140,
+    "source": "MyLaw/Refs/*_referenceCount and *_uncheckedCount theorems"
+  },
   "out_of_corpus": {
     "value": 121,
-    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+    "source": "results/audit-metrics.json"
   },
   "inactive": {
     "value": 21,
@@ -25,7 +33,7 @@
   },
   "context_not_supported": {
     "value": 17,
-    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+    "source": "results/audit-metrics.json"
   },
   "absent": {
     "value": 5,
@@ -33,7 +41,7 @@
   },
   "ambiguous": {
     "value": 2,
-    "source": "docs/VERIFICATION.md (Stage 4 outcome breakdown)"
+    "source": "results/audit-metrics.json"
   },
   "provisions": {
     "value": 6902,
@@ -44,32 +52,36 @@
     "source": "results/faults.csv"
   },
   "genuine": {
-    "value": 10,
+    "value": 9,
     "source": "results/faults.csv"
   },
   "historical": {
     "value": 16,
     "source": "results/faults.csv"
   },
+  "editorial": {
+    "value": 1,
+    "source": "results/faults.csv"
+  },
   "textual_faults": {
     "value": 8,
     "source": "results/faults.csv (distinct genuine citations)"
   },
-  "editorial_notes": {
-    "value": 1,
+  "certified_findings": {
+    "value": 25,
     "source": "results/faults.csv"
   },
   "theorems": {
     "value": 1010,
-    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+    "source": "results/audit-metrics.json"
   },
   "public_theorems": {
     "value": 844,
-    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+    "source": "results/audit-metrics.json"
   },
   "private_theorems": {
     "value": 166,
-    "source": "docs/VERIFICATION.md (all-theorem audit, repeat with tests/AuditAll.lean)"
+    "source": "results/audit-metrics.json"
   },
   "source_theorems": {
     "value": 971,
@@ -85,6 +97,6 @@
   },
   "build_jobs": {
     "value": 85,
-    "source": "docs/VERIFICATION.md (lake build output)"
+    "source": "results/audit-metrics.json"
   }
 }

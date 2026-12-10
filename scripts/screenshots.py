@@ -18,11 +18,11 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTIONS = (
-    "A law is a pile of LEGO bricks",
+    "A law is like a pile of building blocks",
     "Sometimes a brick says ‘see brick (1)’",
     "Lean is a strict robot",
     "If the string ends on a real brick, ✓ green",
-    "If it ends in thin air, the robot refuses to finish",
+    "If it ends in thin air, the robot writes it down",
 )
 
 
@@ -106,7 +106,8 @@ def animated(browser, url, out, name, width, height):
             "(stage) => stage.clientHeight + document.querySelector('.mast').offsetHeight <= innerHeight + 1"
         ), "The stage and its nav exceed the viewport"
         assert page.locator(".hero-links a, .mast a").evaluate_all(
-            "(links) => links.every((link) => link.getBoundingClientRect().height >= 44)"
+            "(links) => links.filter(link => link.getClientRects().length)"
+            ".every(link => link.getBoundingClientRect().height >= 44)"
         ), "A navigation target is too short"
         capture(1, "hero")
 
@@ -141,19 +142,22 @@ def animated(browser, url, out, name, width, height):
             capture(9 + index, f"pipeline-{index + 1}")
 
         if name == "mobile":
-            for index, key in enumerate(("genuine", "historical")):
+            for index, key in enumerate(("genuine", "historical", "editorial")):
                 scroll_to(page, f".verdict-{key}", .16)
                 capture(12 + index, f"example-{key}")
         else:
             scroll_to(page, "#examples", .15)
             capture(12, "examples")
 
+        for selector in (".audit-totals", ".finding-summary"):
+            scroll_to(page, selector, .16)
+            page.wait_for_function("""(selector) => [...document.querySelectorAll(selector + ' [data-count]')].every(
+                node => Number(node.textContent.replaceAll(',', '')) === Number(node.dataset.count)
+                  && !node.closest('.awaiting')
+            )""", arg=selector)
+        if name == "mobile":
+            capture(14, "verdict-totals")
         scroll_to(page, "#results", .14)
-        page.wait_for_function("""() => [...document.querySelectorAll('[data-count]')].every(
-            node => Number(node.textContent.replaceAll(',', '')) === Number(node.dataset.count)
-              && !node.closest('.awaiting')
-        )""")
-        page.wait_for_timeout(1900)
         capture(14, "results")
         commands = page.locator("#reproduce-commands").inner_text().strip()
         page.get_by_role("button", name="Copy commands").click()
@@ -172,6 +176,9 @@ def static(browser, url, out):
                                  java_script_enabled=mode != "no-js") as context:
             page, events = visit(context, url)
             expect(page.locator(".comic-panel:visible")).to_have_count(5)
+            final = page.locator(".comic-panel").last
+            expect(final.locator("h3")).to_have_text(CAPTIONS[-1])
+            expect(final.locator("svg")).to_have_attribute("aria-label", CAPTIONS[-1])
             assert page.locator(".comic-stage").evaluate("(node) => getComputedStyle(node).position") == "static"
             assert page.locator(".doodle").first.evaluate("(node) => getComputedStyle(node).transform") == "none"
             reference = page.locator("[data-stat=reference_rows]")

@@ -8,6 +8,7 @@ import unittest
 from urllib.parse import unquote, urlencode, urlsplit
 from urllib.request import urlopen
 
+from audit_inputs import NEEDS_CORPUS
 from tools.viewer import DOCUMENTS, LOCAL_RESULTS, ROOT, Viewer, make_server, read_json
 
 
@@ -52,6 +53,7 @@ class Page(HTMLParser):
             self.marks[key] += data
 
 
+@unittest.skipUnless((ROOT / "data/parsed").is_dir(), NEEDS_CORPUS)
 class ViewerTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -132,14 +134,14 @@ class ViewerTests(unittest.TestCase):
         self.assertEqual(len(findings), 26)
         self.assertEqual(set(findings), {row["id"] for row in faults})
         self.assertEqual(set(marks), set(findings))
-        self.assertIn("26 rows · 10 genuine · 16 historical".encode(), pages["/findings"])
+        self.assertIn("26 rows · 9 genuine · 16 historical · 1 editorial".encode(), pages["/findings"])
         for row in faults:
             check_anchor(findings[row["id"]], row["location_id"])
             self.assertIn(row["quote"], marks[row["id"]])
         for doc, key, page, phrase, verdict in (
-            ("act265", "24634cca7365acda", 74, "subsection (1)", "Genuine fault"),
+            ("act265", "24634cca7365acda", 74, "subsection (1)", "Apparent drafting fault"),
             ("const", "9639295c2591106e", 50, "Article 16a or 17", "Historical reference"),
-            ("act709", "53fbaea624112069", 12, "the *Companies Act 1965 [Act 125]", "Genuine fault"),
+            ("act709", "53fbaea624112069", 12, "the *Companies Act 1965 [Act 125]", "Editorial note (not a fault)"),
         ):
             self.assertIn(phrase, marks[key])
             body = pages[f"/doc/{doc}"].decode()

@@ -6,6 +6,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parent.parent
 WINDOWS = {"const": (19, 430), "act388": (11, 87), "act136": (13, 86),
            "act709": (11, 100), "act265": (11, 110), "act56": (13, 103), "act574": (31, 249)}
@@ -20,6 +22,7 @@ EXPECTED = {
 
 
 def run(root, summary=False):
+    require_parsed(root)
     missing = mismatches = matched = 0
     for doc, (start, end) in WINDOWS.items():
         data = json.loads((root / f"data/parsed/structure/{doc}.json").read_text())

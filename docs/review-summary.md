@@ -1,11 +1,11 @@
 # Round-four review summary
 
-The independent review rated the pilot **ready with fixes**. It replayed the
-pipeline from a clean copy and read the PDF context for all 26 records.
-The review classified 10 records as genuine and 16 as historical. The
-10 genuine rows comprise eight distinct textual faults and one AGC editorial
-repeal note. The Employment Act citation in section 25(4) generates two rows.
-The conclusion applies to the stated reprint dates.
+The AI-assisted review replayed the pipeline from a clean copy and checked the
+PDF context for all 26 records. This publication classifies nine as apparent
+drafting faults, 16 as historical references and one as an editorial repeal
+note. The Employment Act citation in section 25(4) generates two rows, leaving
+eight distinct apparent textual faults. The verdicts apply to the stated
+reprint dates and are recorded in [data/verdicts.csv](../data/verdicts.csv).
 
 The review reproduced the repaired Penal Code illustration boundaries for
 the 35 cases previously reported. It also confirmed the new theorem for

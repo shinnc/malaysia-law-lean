@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About and terms | Malaysia Law in Lean</title>
+  <meta name="description" content="Read how the audit produced its verdicts, which AGC reprints it used and what the checks cover.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="site.css">
   <script src="reveal.js" defer></script>
 </head>
@@ -24,11 +26,28 @@
     <h1 data-observe>About and <mark>terms</mark></h1>
     <section class="data-section" data-observe>
       <h2>How to read a <mark>verdict</mark></h2>
-      <p><span class="badge verdict-genuine">Genuine fault</span> A citation that appears broken or outdated in the reviewed reprint.</p>
+      <p><span class="badge verdict-genuine">Apparent drafting fault</span> A printed reference that appears broken or outdated in the reviewed reprint.</p>
       <p><span class="badge verdict-historical">Historical reference</span> A reference to earlier law in a context where that reference makes sense.</p>
-      <p>Lean checks target lookups against provision tables produced from the English reprints.
-      Later amendments, legal effect, the authoritative language and completeness of extraction
-      are outside this check.</p>
+      <p><span class="badge verdict-editorial">Editorial note (not a fault)</span> A reprint editor’s note explaining the repeal of an Act cited in the text.</p>
+    </section>
+    <section class="data-section" data-observe>
+      <h2>How verdicts were <mark>produced</mark></h2>
+      <p>The pipeline flags candidate records. An AI-assisted review checked the PDF context for all 26
+      and the validation recorded visual spot checks on selected pages. The reviewed verdicts and reasons
+      are kept by finding ID in <code>data/verdicts.csv</code>.</p>
+      <p>Parts of the pipeline, proofs, review and site were produced with AI coding assistants under
+      Shinn Chong’s direction. Builds and tests checked the results. Findings are automated and
+      AI-assisted and have not been reviewed by a lawyer.</p>
+    </section>
+    <section class="data-section" data-observe>
+      <h2>What the checks <mark>cover</mark></h2>
+      <p>Lean checks target lookups against provision tables produced from the English reprints. A failure
+      certificate checks the lookup in the table selected by the Python generator. Lean leaves the choice
+      of table and the accuracy and completeness of the extraction to the pipeline.</p>
+      <p>The study used only the dated English reprints. Articles 152 and 160b of the Federal Constitution
+      name Malay as the national language and provide for a prescribed Malay text of the Constitution to
+      prevail in a conflict. The authoritative text for each instrument, later amendments and legal effect
+      were outside this study. Check the Malay text and applicable amendments before relying on a finding.</p>
     </section>
     <section class="data-section" data-observe>
       <h2>Sources and <mark>reprint dates</mark></h2>
@@ -64,17 +83,15 @@
     </section>
     <section class="data-section" data-observe>
       <h2>Terms of use and <mark>licence</mark></h2>
-      <p>AGC's terms describe downloads for reference. Section 3 of the Copyright Act 1987
-      excludes official legislative texts from the definition of a literary work. The portal
-      gives no explicit licence to republish its reprints, whose editorial material may have
-      a different status. This publication includes only short citation excerpts.</p>
-      <p><a href="https://lom.agc.gov.my/tnc.php">AGC terms of use</a></p>
-      <p>The MIT licence covers Shinn Chong's code and findings. AGC asserts copyright in its
-      publications. The licence excludes law text and AGC reprints.</p>
+      <p>The <a href="https://lom.agc.gov.my/tnc.php">AGC portal terms</a> distinguish online versions and print-outs from
+      official printed reprints and Gazette copies. The terms direct readers to Percetakan Nasional Malaysia
+      Berhad for authoritative printed Gazette copies and carry AGC’s copyright notice.</p>
+      <p>This site includes only short citation excerpts. The MIT licence covers Shinn Chong’s code and findings
+      and excludes law text and AGC reprints.</p>
     </section>
   </main>
   <footer class="wrap">
-    <p>Unofficial research project. Not legal advice. Not affiliated with or endorsed by the Attorney General's Chambers of Malaysia or the Government of Malaysia. Law text is not reproduced here; for the law, use the official source at lom.agc.gov.my. Online reprints are not the authentic Gazette text (Interpretation Acts 1948 and 1967 s.61; Revision of Laws Act 1968). Findings are automated and may be wrong; check against the official reprint before relying on them.</p>
+    <p>Unofficial research project. Not legal advice. Independent of the Attorney General's Chambers (AGC) and the Government of Malaysia. Only short citation excerpts are quoted. <a href="https://lom.agc.gov.my/tnc.php">AGC&#x27;s portal terms</a> distinguish its online versions and print-outs from official printed reprints and Gazette copies. Get authoritative printed Gazette copies from Percetakan Nasional Malaysia Berhad. Findings are automated and AI-assisted and may be wrong. Check the cited reprint and the applicable law before relying on them.</p>
   </footer>
 </body>
 </html>

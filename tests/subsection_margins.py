@@ -4,11 +4,13 @@ import json
 import re
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 parser = argparse.ArgumentParser()
 parser.add_argument("root", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--summary", action="store_true")
 args = parser.parse_args()
-parsed = args.root / "data/parsed"
+parsed = require_parsed(args.root)
 section = re.compile(r"^\s*[*†‡]?\s*(\d+(?: *[a-z]{1,4})?) *\.\s*(.*)", re.I)
 # Last physical page of the body before appendices or Schedule tables.
 body_end = {"const": 332, "act388": 83, "act136": 86, "act709": 99,

@@ -1,0 +1,13 @@
+{
+  "reference_outcomes": {
+    "absent": 5,
+    "ambiguous_target": 2,
+    "context_not_supported": 17,
+    "inactive": 21,
+    "out_of_corpus": 121,
+    "resolved": 2990
+  },
+  "public_theorems": 844,
+  "private_theorems": 166,
+  "build_jobs": 85
+}

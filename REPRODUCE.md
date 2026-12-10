@@ -14,6 +14,9 @@ uv run --frozen python tools/build_site.py
 uv run --frozen python tools/check_site.py
 ```
 
+Allow about 6 GB of free RAM and a few minutes for a clean Lean build.
+See the measured time and maximum child RSS in [Verification](docs/VERIFICATION.md).
+
 Open `site/index.html` directly. The first run of Lake or uv may download the
 toolchain or Python dependencies. The site generator uses tracked publication
 records and the Python standard library.
@@ -52,3 +55,11 @@ in `results/sources.json`. AGC may replace a PDF at the same URL. The
 published verdicts describe only the audited inputs. The local viewer marks
 candidates from a changed PDF as unreviewed. Keep the PDFs, parsed files, and
 full local reports out of public commits.
+
+
+To compare regenerated candidates with their reviewed publication records,
+run `uv run --frozen python tools/publish_findings.py --check`. The join uses
+the tracked verdicts and reasons and requires the reviewed PDF digests.
+To refresh the landing metrics after running the pipeline from a clean Lean
+build, run `uv run --frozen python tools/landing_stats.py --record-audit`
+and then rebuild the site.

@@ -19,7 +19,7 @@ stage references "${runner[@]}" tools/references.py
 stage generation "${runner[@]}" tools/generate_lean.py
 stage build "${runner[@]}" tools/build_lean.py
 stage lean_mutations "${runner[@]}" tests/lean_mutations.py
-stage audit tools/audit.sh
+stage audit_all tools/audit.sh
 stage table_examples lake env lean tests/ReferenceCounts.lean
 stage checks "${runner[@]}" tools/checks.py
 stage verification "${runner[@]}" tools/verify.py

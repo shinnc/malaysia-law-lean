@@ -7,6 +7,8 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 WINDOWS = {"const": (19, 333), "act388": (11, 84), "act136": (13, 87),
            "act709": (11, 101), "act265": (11, 107), "act56": (13, 104), "act574": (31, 250)}
 HEADING = re.compile(r"^[*†‡]?\s*(?:(?:First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth)\s+)?"
@@ -78,6 +80,7 @@ def main():
     parser.add_argument("--summary", action="store_true")
     parser.add_argument("--show", action="store_true")
     args = parser.parse_args()
+    require_parsed(args.root)
     for doc, (start, end) in WINDOWS.items():
         printed, parsed, swallowed, signals, candidates, units = scan(args.root, doc, start, end)
         print(f"{doc}: printed/parsed Explanation {printed['explanation']}/{parsed['explanation']}, "

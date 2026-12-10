@@ -17,7 +17,8 @@
     "table-checked": 25
   },
   "by_verdict": {
-    "historical": 16,
-    "genuine": 10
+    "editorial": 1,
+    "genuine": 9,
+    "historical": 16
   }
 }

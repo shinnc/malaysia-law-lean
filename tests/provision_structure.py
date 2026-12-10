@@ -6,6 +6,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parent.parent
 PHANTOMS = [
     ("const/art110/2", 189, "(2) or (4) shall not be paid"),
@@ -27,6 +29,7 @@ SIBLINGS = {
 
 
 def run(root, summary=False):
+    require_parsed(root)
     docs = {p.stem: json.loads(p.read_text()) for p in (root / "data/parsed/structure").glob("*.json")}
     units = [u for d in docs.values() for u in d["units"]]
     duplicates = len(units) - len({u["id"] for u in units})

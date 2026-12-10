@@ -1,4 +1,4 @@
-"""Check that six changes to generated Lean are rejected by the kernel."""
+"""Check that six invalid proofs and an axiom-dependent proof are rejected."""
 import re
 import subprocess
 from contextlib import contextmanager
@@ -41,6 +41,22 @@ def outcome_entry(path, group):
     return re.search(rf'^  checkedIds \w+ {group} {group}_checked,\n', path.read_text(), re.M)[0]
 
 
+def rejects_native_axiom():
+    path = ROOT / "MyLaw/Refs/Act265Faults_0.lean"
+    certificate = re.search(
+        r"^theorem act265_rbe6d9b7790a2851b_absent .* := by decide$", path.read_text(), re.M
+    )[0]
+    with replaced(path, certificate, certificate + " +native"):
+        subprocess.run(["lake", "build", "MyLaw"], cwd=ROOT, check=True)
+        run = subprocess.run(["bash", "tools/audit.sh"], cwd=ROOT, text=True,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        assert run.returncode != 0, run.stdout
+        diagnostic = next((line for line in run.stdout.splitlines()
+                           if "unexpected axioms" in line and "_native.decide" in line), None)
+        assert diagnostic, run.stdout
+        print(f"Native proof rejected (exit {run.returncode}): {diagnostic}", flush=True)
+
+
 def main():
     article = r'^  ⟨"const/art4", \d+, \.inForce, \.inForce, "[0-9a-f]{64}"⟩,?$'
     path = generated_file("Data", article)
@@ -74,6 +90,8 @@ def main():
     with (replaced(penal_live, block[0], ""), replaced(penal_index, outcome_entry(penal_index, block[1]), ""),
           replaced(path, first, block[2] + ",\n")):
         rejected("L4c", "MyLaw.Refs.Act574", "MyLaw/Refs/Act574.lean")
+
+    rejects_native_axiom()
 
 
 if __name__ == "__main__":

@@ -3,8 +3,8 @@
 from html import escape as h
 
 DESCRIPTION = (
-    "See how Lean 4 checks cross-references in seven Malaysian federal law reprints, "
-    "browse the findings, and reproduce the audit."
+    "Explore the cross-references extracted from seven Malaysian federal law reprints and the checks run in Lean 4. "
+    "Browse the flagged records and reproduce the audit."
 )
 
 # The same drawings serve the scroll scene and its five static panels.
@@ -58,17 +58,17 @@ DRAWINGS = """
     </g>
     <g id="build-tag" class="drawing-lines" transform="rotate(3 337 278)">
       <path d="m253 258 165 1 2 38-169-1Z" fill="#f8e1dd" stroke="#a82329"/>
-      <text x="336" y="285" class="build-label">BUILD FAILED</text>
+      <text x="336" y="285" class="build-label">FLAGGED</text>
     </g>
   </defs>
 </svg>"""
 
 CAPTIONS = (
-    ("A law is a pile of LEGO bricks", "A section, subsection, or article gets its own labelled brick."),
+    ("A law is like a pile of building blocks", "A section, subsection, or article gets its own labelled brick."),
     ("Sometimes a brick says ‘see brick (1)’", "A string shows which brick the reference points to."),
     ("Lean is a strict robot", "It follows the strings and checks where they end."),
     ("If the string ends on a real brick, ✓ green", "The target exists in the table and is marked in force."),
-    ("If it ends in thin air, the robot refuses to finish", "That’s a real fault someone could report."),
+    ("If it ends in thin air, the robot writes it down", "Review the printed page. A flag could point to an apparent fault or a deliberate reference to older law."),
 )
 
 PIPELINE = (
@@ -95,19 +95,19 @@ def hero():
     <section class="hero" aria-labelledby="landing-title">
       <div class="hero-copy">
         <p class="hero-tag">A cross-reference audit in Lean 4</p>
-        <h1 id="landing-title">Malaysian law, checked by a <span class="hero-circled">proof assistant<svg viewBox="0 0 420 112" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <h1 id="landing-title">Cross-references in Malaysian law, checked with a <span class="hero-circled">proof assistant<svg viewBox="0 0 420 112" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <g filter="url(#pencil-edge)" fill="none" stroke="currentColor" stroke-linecap="round">
             <path d="M341 15C269-2 142 0 58 25S-8 79 73 97c91 20 241 13 307-14 67-28 37-54-39-68" stroke-width="3.4"/>
             <path d="M58 93q-33-13-33-24m300-58q43 4 63 16" stroke-width="1.5"/>
           </g>
         </svg></span></h1>
-        <p class="hero-intro">We turned seven official reprints into Lean 4 and asked a strict robot to check that every cross-reference points at something real.</p>
+        <p class="hero-intro">We extracted cross-references from seven English reprints. Lean 4 checks whether resolved references point to provisions marked in force in the generated tables.</p>
         <div class="hero-links">
           <a class="notebook-button primary-link" href="findings.html">Findings <span aria-hidden="true">→</span></a>
           <a class="notebook-button" href="#how">How it works <span aria-hidden="true">↓</span></a>
           <a class="notebook-button" href="#reproduce">Reproduce it <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-disclaimer">Unofficial research project. Not legal advice. Law text is not reproduced here.</p>
+        <p class="hero-disclaimer">Unofficial research project. Not legal advice. Only short citation excerpts are quoted.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 390 375" class="drawing-lines hero-diagram" focusable="false">
@@ -221,6 +221,8 @@ def example(row, doc, title, location):
         raise ValueError("Landing example exceeds the printed citation limit")
     if row["verdict"] == "genuine":
         icon = '<span class="verdict-icon" aria-hidden="true">×</span>'
+    elif row["verdict"] == "editorial":
+        icon = '<span class="verdict-icon" aria-hidden="true">i</span>'
     else:
         icon = """<svg class="verdict-scroll" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
           <path d="M10 7q0-3 4-3l14 1q4 0 4 5l-6 1m2-6q-4 1-3 6l-1 14q0 5-5 6L7 30q-4 0-4-5l14 1q0 4 3 5M10 7l-1 17m5-13 7 .4m-7 4 7 .4m-7 4 6 .3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -243,7 +245,7 @@ def numbers(stats):
 
     totals = "\n".join(
         f"        <div><dt>{label}</dt><dd>{number(key, animate=True)}</dd></div>"
-        for key, label in (("documents", "official reprints"), ("reference_rows", "reference rows checked"),
+        for key, label in (("documents", "official reprints"), ("reference_rows", "reference rows extracted"),
                            ("provisions", "provisions in the tables"))
     )
     bar_max = max(stats[key]["value"] for key, _ in OUTCOMES)
@@ -265,15 +267,18 @@ def numbers(stats):
           <ul class="bars" aria-label="Reference outcomes">
 {bars}
           </ul>
+          <p>{number('lean_checked')} rows have a Lean check. These include live lookups and
+          separate certificates for absent or inactive targets. {number('unchecked')} rows have no Lean check.</p>
           <p>{number('unresolved')} rows were unresolved, including inactive and absent targets.</p>
         </div>
         <div class="finding-summary" data-observe>
-          <h3>{number('findings', animate=True)} flagged findings</h3>
+          <h3>{number('findings', animate=True)} flagged records</h3>
           <dl>
-            <div><dt>Genuine</dt><dd>{number('genuine', animate=True)}</dd></div>
-            <div><dt>Historical</dt><dd>{number('historical', animate=True)}</dd></div>
+            <div><dt>Genuine faults (apparent)</dt><dd>{number('genuine', animate=True)}</dd></div>
+            <div><dt>Historical references</dt><dd>{number('historical', animate=True)}</dd></div>
+            <div><dt>Editorial note</dt><dd>{number('editorial', animate=True)}</dd></div>
           </dl>
-          <p>The genuine rows cover {number('textual_faults')} distinct textual faults and {number('editorial_notes')} AGC editorial repeal note.
+          <p>The genuine rows cover {number('textual_faults')} distinct apparent textual faults.
           Two rows cover two targets of one printed Employment Act citation.</p>
           <a class="text-link" href="stats.html">See findings by reprint <span aria-hidden="true">→</span></a>
         </div>
@@ -283,7 +288,8 @@ def numbers(stats):
         <p>The build completed {number('build_jobs')} jobs. The source contains {number('source_theorems')} explicit theorem declarations.
         The compiled environment audit counted {number('theorems')} theorems ({number('public_theorems')} public and {number('private_theorems')} private).</p>
         <p>The generated source includes {number('live_theorems')} live-reference theorems and {number('failure_theorems')} proofs for absent or inactive targets.
-        Run <code>lake env lean tests/AuditAll.lean</code> after <code>lake build</code> to repeat the environment audit.</p>
+        Of the flagged records, {number('certified_findings')} have those certificates. One certificate belongs to an unpublished reference, and the editorial note has page evidence.
+        Run <code>bash tools/audit.sh</code> after <code>lake build</code> to repeat the environment audit.</p>
       </details>
     </section>"""
 
@@ -311,7 +317,7 @@ def deeper(repo_url):
           <span class="copy-status" role="status"></span>
         </div>
       </div>
-      <p class="licence-note">See <code>LICENSE</code> and <code>NOTICE</code> in the checkout. The MIT licence covers the code and findings only. AGC asserts copyright in its publications. The fonts have their own <a href="fonts/OFL.txt">Open Font License</a>.</p>
+      <p class="licence-note">See <code>LICENSE</code> and <code>NOTICE</code> in the checkout. The MIT licence covers the code and findings only. See the copyright notice in <a href="https://lom.agc.gov.my/tnc.php">AGC’s portal terms</a>. The fonts have their own <a href="fonts/OFL.txt">Open Font License</a>.</p>
     </section>"""
 
 
@@ -319,6 +325,7 @@ def landing(findings, documents, stats, repo_url):
     by_id = {row["id"]: row for row in findings}
     broken = by_id["24634cca7365acda"]
     historical = by_id["9639295c2591106e"]
+    editorial = by_id["53fbaea624112069"]
     return f"""
     {DRAWINGS}
     {hero()}
@@ -339,10 +346,11 @@ def landing(findings, documents, stats, repo_url):
     {comic()}
     {pipeline()}
     <section class="landing-section" id="examples" aria-labelledby="examples-title">
-      <h2 id="examples-title">Two ways a reference <mark>can fail a check</mark></h2>
+      <h2 id="examples-title">Three kinds of <mark>flagged records</mark></h2>
       <div class="verdict-cards">
-{example(broken, documents[broken['document']], "Genuine fault", "Act 265, s. 67(2)")}
-{example(historical, documents[historical['document']], "Historical reference", "art. 25(1)")}
+{example(broken, documents[broken['document']], "Apparent drafting fault", "Section 67(2)")}
+{example(historical, documents[historical['document']], "Historical reference", "Article 25(1)")}
+{example(editorial, documents[editorial['document']], "Editorial note", "Section 2(4)(b)")}
       </div>
     </section>
     {numbers(stats)}

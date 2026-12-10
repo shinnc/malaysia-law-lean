@@ -6,11 +6,14 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from references import Catalog, extract
 
+require_parsed(ROOT)
 refs = json.loads((ROOT / "data/parsed/references.json").read_text())
 cases = [
     ("const/art48/3", 97, "paragraph (d) or paragraph (e) of Clause (1)", {"const/art48/1/d", "const/art48/1/e"}),

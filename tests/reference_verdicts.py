@@ -5,10 +5,13 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def run(root, intermediate=False):
+    require_parsed(root)
     refs = json.loads((root / "data/parsed/references.json").read_text())
     cases = list(csv.DictReader((ROOT / "tests/reference_verdicts.csv").open()))
     tally = Counter()

@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+from audit_inputs import require_parsed
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
@@ -9,6 +11,7 @@ from checks import audit_references
 from common import PARSED, load
 from references import Catalog, extract
 
+require_parsed(ROOT)
 docs = [load(PARSED / "structure" / f"{doc['id']}.json") for doc in load(PARSED / "extraction.json")]
 
 
