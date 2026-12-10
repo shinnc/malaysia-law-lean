@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 
-from build_site import DISCLAIMER, SITE, read_records
+from build_site import DISCLAIMER, SITE, SITE_URL, read_records
 
 
 def css_references(path):
@@ -51,6 +51,12 @@ class Page(HTMLParser):
             self.footer_text.append(data)
 
 
+def canonical_url(path):
+    """The canonical URL the page is expected to declare."""
+    name = path.relative_to(SITE).as_posix()
+    return SITE_URL if name == "index.html" else SITE_URL + name
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", help="HTTP URL of the site root, ending in /")
@@ -81,7 +87,8 @@ def main():
         for tag, attr, reference in page.links:
             url = urlsplit(reference)
             if url.scheme or url.netloc:
-                assert (tag, attr) == ("a", "href") and url.scheme == "https", (path, reference)
+                canonical = tag == "link" and attr == "href" and reference == canonical_url(path)
+                assert ((tag, attr) == ("a", "href") or canonical) and url.scheme == "https", (path, reference)
                 continue
             assert not url.path.startswith("/"), f"Root-relative link in {path.name}: {reference}"
             target = (path.parent / unquote(url.path)).resolve() if url.path else path

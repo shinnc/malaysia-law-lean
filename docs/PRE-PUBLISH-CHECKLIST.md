@@ -16,3 +16,10 @@
   rebuild and check the site at its intended path.
 - Have a Malaysian lawyer read the nine genuine rows and the disclaimer before
   making any public claim that the flagged references are legal drafting faults.
+
+## Decisions made
+
+- Author and committer email: the history was rewritten to `Shinn Chong <shinnyx@gmail.com>` before publication.
+- Public host and names: the source repository is `shinnc/malaysia-law-lean` on GitHub. The site is on Cloudflare Pages as project `malaysia-law-lean`, at https://malaysia-law-lean.pages.dev/.
+- `REPO_URL` in `tools/build_site.py` is set to https://github.com/shinnc/malaysia-law-lean, and the site metadata uses the Pages address as its canonical URL.
+- Still open: have a Malaysian lawyer read the nine genuine rows and the disclaimer before making any public claim that the flagged references are legal drafting faults.

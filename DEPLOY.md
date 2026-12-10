@@ -1,6 +1,6 @@
 # Deployment instructions
 
-Prepared only. Use the committed `site/` folder as the publish directory. Internal links are relative.
+The committed `site/` folder is the publish directory. The hosting choice is Cloudflare Pages, project `malaysia-law-lean`, served at https://malaysia-law-lean.pages.dev/. The public source repository is https://github.com/shinnc/malaysia-law-lean. Internal links are relative.
 
 ## Cloudflare Pages direct upload
 
@@ -9,16 +9,14 @@ Prepared only. Use the committed `site/` folder as the publish directory. Intern
 
    ```sh
    npx wrangler login
-   npx wrangler pages project create
+   npx wrangler pages project create malaysia-law-lean --production-branch main
    ```
 
 2. Upload the committed files.
 
    ```sh
-   npx wrangler pages deploy site --project-name <name>
+   npx wrangler pages deploy site --project-name malaysia-law-lean --branch main
    ```
-
-   Replace `<name>` with the Pages project name.
 
 For Git integration, create a Pages project linked to the Git host in the dashboard.
 Choose `main` for the production branch, use no framework preset, leave the build
@@ -32,7 +30,7 @@ and [Git integration](https://developers.cloudflare.com/pages/get-started/git-in
 1. From a normal Git checkout, sign in to GitHub CLI and create the public repository.
 
    ```sh
-   gh repo create malaysia-law-lean-public --public --source=. --remote=origin
+   gh repo create malaysia-law-lean --public --source=. --remote=origin
    git push -u origin main
    ```
 

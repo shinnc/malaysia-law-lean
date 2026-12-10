@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from build_site import DISCLAIMER, SITE
+from build_site import DISCLAIMER, REPO_URL, SITE, SITE_URL
 from check_site import Page, css_references
 
 
@@ -38,6 +38,8 @@ class RestyleTest(unittest.TestCase):
                     if (tag, attr) == ("a", "href"):
                         continue
                     url = urlsplit(href)
+                    if (tag, attr) == ("link", "href") and href.startswith("https://malaysia-law-lean.pages.dev/"):
+                        continue  # canonical link; checked by the canonical test
                     self.assertFalse(url.scheme or url.netloc or url.path.startswith("/"), href)
                 observed = re.search(r'<header class="mast">.*?</header>', markup, re.S).group()
                 chapters = r'\n      <nav class="chapter-nav".*?</nav>'
@@ -76,3 +78,20 @@ class RestyleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CanonicalTest(unittest.TestCase):
+    def test_every_page_declares_its_pages_dev_canonical_url(self):
+        pages = sorted(SITE.rglob("*.html"))
+        self.assertEqual(len(pages), 30)
+        for path in pages:
+            name = path.relative_to(SITE).as_posix()
+            expected = SITE_URL if name == "index.html" else SITE_URL + name
+            markup = path.read_text(encoding="utf-8")
+            with self.subTest(page=name):
+                self.assertIn(f'<link rel="canonical" href="{expected}">', markup)
+                self.assertIn(f'<meta property="og:url" content="{expected}">', markup)
+
+    def test_landing_links_to_the_public_repository(self):
+        markup = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{REPO_URL}"', markup)

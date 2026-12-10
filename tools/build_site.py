@@ -14,7 +14,8 @@ from publish_findings import reviewed_verdicts
 
 SITE = ROOT / "site"
 ASSETS = Path(__file__).resolve().parent / "site"
-REPO_URL = None
+REPO_URL = "https://github.com/shinnc/malaysia-law-lean"
+SITE_URL = "https://malaysia-law-lean.pages.dev/"
 SITE_FONTS = (
     "OFL.txt", "caveat-latin-700-normal.woff2",
     "newsreader-latin-400-normal.woff2", "newsreader-latin-600-normal.woff2",
@@ -90,7 +91,13 @@ def citation_label(identifier):
     return label + "".join(f"({part.upper() if part[0].isdigit() else part})" for part in parts)
 
 
-def page(title, body, current, prefix="", *, description, heading=None, heading_class=None):
+def page(title, body, current, prefix="", *, name="", description, heading=None, heading_class=None):
+    slug = name if current is None else current
+    canonical = SITE_URL if slug == "index.html" else SITE_URL + slug
+    canonical_html = (
+        f'\n  <link rel="canonical" href="{h(canonical)}">'
+        f'\n  <meta property="og:url" content="{h(canonical)}">'
+    )
     nav = []
     for filename, label in NAV.items():
         active = ' aria-current="page"' if current == filename else ""
@@ -122,7 +129,7 @@ def page(title, body, current, prefix="", *, description, heading=None, heading_
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{h(title)} | Malaysia Law in Lean</title>
-  <meta name="description" content="{h(description)}">
+  <meta name="description" content="{h(description)}">{canonical_html}
   <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
   <link rel="stylesheet" href="{prefix}site.css">{head}
 </head>
@@ -358,7 +365,7 @@ def main():
         body = finding_detail(row, documents[row["document"]])
         label = citation_label(row["location_id"])
         pages[name] = page(
-            label, body, None, "../", heading_class="finding-title",
+            label, body, None, "../", name=name, heading_class="finding-title",
             description=f'{row["document_title"]}, {label}, PDF page {row["page"]}. {VERDICTS[row["verdict"]]}. {row["reason"]}',
         )
     for name, contents in pages.items():
