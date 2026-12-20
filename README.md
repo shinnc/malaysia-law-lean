@@ -1,5 +1,7 @@
 # Malaysian federal law in Lean 4
 
+[![Check public findings](https://github.com/shinnc/malaysia-law-lean/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/shinnc/malaysia-law-lean/actions/workflows/check.yml)
+
 **Live site:** <https://malaysia-law-lean.pages.dev/>
 
 This research project parses English reprints of the Federal Constitution and
@@ -37,8 +39,11 @@ printed reference, the reviewer’s reason, and the official PDF page. The
 pushes to `main` and manual runs in GitHub Actions. It rebuilds the site,
 checks for uncommitted changes, runs Python tests, and builds and audits the
 Lean proofs. It also tests that Lean or the audit rejects invalid proofs.
-Tests that need the original PDFs and parsed tables run only after local
-regeneration.
+Each run downloads seven reprints from AGC and checks their SHA-256 digests
+against [the reviewed sources](results/sources.json) before parsing them.
+The runner regenerates the test data and checks the quotes and findings.
+The workflow fails if a download fails, a digest changes or any test skips.
+The PDFs and parsed text stay on the temporary runner.
 
 Run `lake build` with the Lean version in `lean-toolchain`. The Lean proof tables
 are included. Use `uv run --frozen python tools/build_site.py` to rebuild the

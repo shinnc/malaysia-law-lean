@@ -17,7 +17,7 @@ jobs:
   check:
     name: Site and Python tests
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -30,10 +30,40 @@ jobs:
           python tools/build_site.py
           git add --intent-to-add site
           git diff --exit-code
-      - name: Run Python tests
-        run: python -m unittest discover -s tests -v
       - name: Check site links and findings
         run: python tools/check_site.py
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          uv sync --locked --python "$PYTHON_VERSION"
+      - name: Download and verify the reviewed AGC reprints
+        run: python tools/acquire.py --download --reviewed
+      - name: Regenerate test data and verify the published findings
+        run: |
+          source .venv/bin/activate
+          python tools/extract.py
+          python tools/parse.py
+          python tools/references.py
+          python tools/generate_lean.py
+          git add --intent-to-add MyLaw MyLaw.lean
+          git diff --exit-code --stat
+          python tools/checks.py
+          python tools/verify.py
+          python tools/publish_findings.py --check
+      - name: Run all Python tests and reject skips
+        run: |
+          .venv/bin/python - <<'PY'
+          import unittest
+
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
 
   lean:
     name: Lean proofs

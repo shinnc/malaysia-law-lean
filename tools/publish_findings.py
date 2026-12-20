@@ -4,8 +4,8 @@ import argparse
 import csv
 from collections import Counter
 
-from acquire import PORTAL
-from common import RAW, RESULTS, ROOT, dump, load
+from acquire import MANIFEST, PORTAL, verify_reviewed
+from common import RESULTS, ROOT, dump, load
 
 PUBLIC = ROOT / "results"
 VERDICTS = ROOT / "data/verdicts.csv"
@@ -43,10 +43,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Compare with the tracked exports")
     args = parser.parse_args()
     sources = load(PUBLIC / "sources.json")
-    if {r["id"]: r["sha256"] for r in load(RAW / "MANIFEST.json")} != {
-        key: doc["sha256"] for key, doc in sources.items()
-    }:
-        raise ValueError("Cached PDF digests differ from the reviewed sources")
+    verify_reviewed(load(MANIFEST), sources)
     rows = join(load(RESULTS / "faults.json"), reviewed_verdicts(), sources)
     summary = load(RESULTS / "summary.json")
     summary["by_verdict"] = dict(sorted(Counter(row["verdict"] for row in rows).items()))
