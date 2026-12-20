@@ -1,6 +1,7 @@
 /.local/
 /.venv/
 /.lake/
+/.codegraph/
 /.pilot-git/
 /data/raw/
 /data/parsed/

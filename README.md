@@ -1,5 +1,7 @@
 # Malaysian federal law in Lean 4
 
+[![Check public findings](https://github.com/shinnc/malaysia-law-lean/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/shinnc/malaysia-law-lean/actions/workflows/check.yml)
+
 **Live site:** <https://malaysia-law-lean.pages.dev/>
 
 This research project parses English reprints of the Federal Constitution and
@@ -33,13 +35,23 @@ printed reference, the reviewer’s reason, and the official PDF page. The
 
 ## Verify and reproduce
 
+[Check public findings](.github/workflows/check.yml) runs on pull requests,
+pushes to `main` and manual runs in GitHub Actions. It rebuilds the site,
+checks for uncommitted changes, runs Python tests, and builds and audits the
+Lean proofs. It also tests that Lean or the audit rejects invalid proofs.
+Each run downloads seven reprints from AGC and checks their SHA-256 digests
+against [the reviewed sources](results/sources.json) before parsing them.
+The runner regenerates the test data and checks the quotes and findings.
+The workflow fails if a download fails, a digest changes or any test skips.
+The PDFs and parsed text stay on the temporary runner.
+
 Run `lake build` with the Lean version in `lean-toolchain`. The Lean proof tables
 are included. Use `uv run --frozen python tools/build_site.py` to rebuild the
 static site from its tracked inputs. Allow about 6 GB of free RAM for a clean
 Lean build. The measured peak child memory and elapsed time are in the
 [verification results](docs/VERIFICATION.md).
 
-For a full local run, install `uv`, Python 3.11, `elan`, and Poppler's
+For a full local run, install `uv`, Python 3.15.3, `elan`, and Poppler's
 `pdftotext`. Run `scripts/regenerate.sh` from the project root to download the
 official PDFs, parse them, rebuild Lean, check the quotes, and open the
 loopback-only full-text viewer. Read [REPRODUCE.md](REPRODUCE.md) for setup and

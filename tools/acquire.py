@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from common import RAW, dump, load
+from common import RAW, ROOT, dump, load
 
 PORTAL = "https://lom.agc.gov.my"
 BASE = PORTAL + "/ilims/upload/portal/akta/"
@@ -62,7 +62,15 @@ def verify(manifest):
     print(f"Stage 1: {len(manifest)} PDFs, {sum(row['bytes'] for row in manifest):,} bytes")
 
 
+def verify_reviewed(manifest, sources):
+    if {row["id"]: row["sha256"] for row in manifest} != {
+        key: doc["sha256"] for key, doc in sources.items()
+    }:
+        raise ValueError("Cached PDF digests differ from the reviewed sources")
+
+
 def download():
+    RAW.mkdir(parents=True, exist_ok=True)
     guard = PortalRedirect()
     opener = build_opener(guard)
     cache = {entry["id"]: entry for entry in load(MANIFEST)} if MANIFEST.exists() else {}
@@ -87,9 +95,14 @@ def download():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="Download PDFs missing from the manifest")
-    if parser.parse_args().download:
+    parser.add_argument("--reviewed", action="store_true", help="Require the published PDF digests")
+    args = parser.parse_args()
+    if args.download:
         download()
-    verify(load(MANIFEST))
+    manifest = load(MANIFEST)
+    verify(manifest)
+    if args.reviewed:
+        verify_reviewed(manifest, load(ROOT / "results/sources.json"))
 
 
 if __name__ == "__main__":
