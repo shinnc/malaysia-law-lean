@@ -46,7 +46,7 @@ static site from its tracked inputs. Allow about 6 GB of free RAM for a clean
 Lean build. The measured peak child memory and elapsed time are in the
 [verification results](docs/VERIFICATION.md).
 
-For a full local run, install `uv`, Python 3.11, `elan`, and Poppler's
+For a full local run, install `uv`, Python 3.15.3, `elan`, and Poppler's
 `pdftotext`. Run `scripts/regenerate.sh` from the project root to download the
 official PDFs, parse them, rebuild Lean, check the quotes, and open the
 loopback-only full-text viewer. Read [REPRODUCE.md](REPRODUCE.md) for setup and

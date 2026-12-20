@@ -1,10 +1,10 @@
 # Reproduce the audit
 
-Run commands from the project root. The project pins Python 3.11.14 in
+Run commands from the project root. The project pins Python 3.15.3 in
 `mise.toml`, Lean 4.31.0 in `lean-toolchain`, and PyMuPDF 1.27.2.3 in `uv.lock`.
 The source run used Poppler 26.11.0. Install `uv`, `elan`, and Poppler, then
 put their commands on your PATH. Use mise to install the pinned Python if you
-have it, or use `uv python install 3.11.14`.
+have it, or use `uv python install 3.15.3`.
 
 ## Build from the public files
 
