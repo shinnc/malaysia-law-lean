@@ -36,6 +36,7 @@ and [Git integration](https://developers.cloudflare.com/pages/get-started/git-in
 
 2. In the repository's **Settings → Pages**, select **GitHub Actions** as the source.
 3. In **Actions → Publish static findings**, choose **Run workflow** on `main`.
-   The manual workflow uploads `site/` and deploys the artifact.
+   The manual workflow runs **Check public findings** on the selected commit.
+   It uploads and deploys `site/` only if both the site and Lean checks pass.
 
 [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

@@ -1,25 +1,57 @@
 name: Check public findings
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
   check:
+    name: Site and Python tests
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
-      - name: Rebuild and check the site
+          python-version: '3.11.14'
+      - name: Check that the committed site is up to date
         run: |
           python tools/build_site.py
+          git add --intent-to-add site
           git diff --exit-code
-          python -m unittest discover -s tests -v
-          python tools/check_site.py
+      - name: Run Python tests
+        run: python -m unittest discover -s tests -v
+      - name: Check site links and findings
+        run: python tools/check_site.py
+
+  lean:
+    name: Lean proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11.14'
+      - name: Build the pinned Lean project
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: 'false'
+          build: 'true'
+          use-github-cache: 'false'
+      - name: Audit the source and compiled theorems
+        run: bash tools/audit.sh
+      - name: Check reference examples
+        run: lake env lean tests/ReferenceCounts.lean
+      - name: Verify that invalid proofs are rejected
+        run: python tests/lean_mutations.py

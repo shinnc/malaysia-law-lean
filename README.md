@@ -33,6 +33,13 @@ printed reference, the reviewer’s reason, and the official PDF page. The
 
 ## Verify and reproduce
 
+[Check public findings](.github/workflows/check.yml) runs on pull requests,
+pushes to `main` and manual runs in GitHub Actions. It rebuilds the site,
+checks for uncommitted changes, runs Python tests, and builds and audits the
+Lean proofs. It also tests that Lean or the audit rejects invalid proofs.
+Tests that need the original PDFs and parsed tables run only after local
+regeneration.
+
 Run `lake build` with the Lean version in `lean-toolchain`. The Lean proof tables
 are included. Use `uv run --frozen python tools/build_site.py` to rebuild the
 static site from its tracked inputs. Allow about 6 GB of free RAM for a clean
